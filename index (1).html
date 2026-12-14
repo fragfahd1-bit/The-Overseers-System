@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرقابة الميدانية | Field Oversight</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--brown:#382014;--brown2:#715546;--tan:#c8b5a0;--sand:#f4efe9;--line:#e0d5c8;--red:#c0392b;--green:#2e7d4f;--blue:#2b6c9c;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--brown);font:15px/1.6 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif}
+h1{font-size:1.35rem;margin:0 0 14px}h2{font-size:1.05rem;margin:0 0 10px}a{color:var(--blue)}
+header{background:var(--brown);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;position:sticky;top:0;z-index:1100}
+header img{height:44px;background:#fff;border-radius:8px;padding:3px}header .t{font-weight:700;flex:1;line-height:1.3}header .t small{display:block;font-weight:400;color:var(--tan)}
+.layout{display:flex;align-items:flex-start}
+nav{width:215px;flex:none;padding:10px;position:sticky;top:62px}nav a{display:block;padding:7px 12px;border-radius:8px;color:var(--brown);text-decoration:none}nav a.on{background:var(--brown);color:#fff}nav a:hover:not(.on){background:var(--line)}
+main{flex:1;min-width:0;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}.grid .card{margin:0}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.kpi b{display:block;font-size:1.9rem;line-height:1.2}.kpi{border-top:4px solid var(--tan)}
+.bar{display:grid;grid-template-columns:minmax(90px,35%) 1fr 56px;gap:8px;align-items:center;margin:4px 0;font-size:.9rem}.bar i{display:block;height:12px;background:var(--sand);border-radius:6px;overflow:hidden}.bar u{display:block;height:100%;background:var(--brown2)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--brown2);font-weight:600}.scroll{overflow-x:auto}
+label{display:block;margin:8px 0 3px;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;font:inherit;color:inherit;padding:8px 10px;border:1px solid var(--tan);border-radius:8px;background:#fff}textarea{min-height:64px}
+input[type=checkbox],input[type=radio]{width:auto;margin-inline-end:5px}input[type=color]{height:40px;padding:2px}
+.checks label{display:inline-block;margin-inline-end:14px;font-weight:400}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--brown);background:var(--brown);color:#fff;border-radius:8px;padding:7px 14px;text-decoration:none;display:inline-block}
+button.alt,.btn.alt{background:#fff;color:var(--brown)}button.ok{background:var(--green);border-color:var(--green)}button.no{background:var(--red);border-color:var(--red)}button.sm{padding:2px 9px;font-size:.85rem}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.8rem;background:var(--sand);border:1px solid var(--line);white-space:nowrap}.tag.g{background:#e3f1e8;color:var(--green)}.tag.r{background:#fbe6e3;color:var(--red)}.tag.a{background:#fbf0da;color:#8a5a10}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.item b{display:block}.item input[type=text]{margin-top:6px}
+.map{height:62vh;min-height:320px;border-radius:10px;border:1px solid var(--line);direction:ltr}.map.small{height:300px;min-height:0}.leaflet-popup-content{direction:rtl;text-align:right;min-width:210px}
+.thumbs img{max-width:220px;max-height:220px;border-radius:8px;border:1px solid var(--line);margin:4px}
+.login{max-width:400px;margin:5vh auto;padding:0 12px}.login img{display:block;margin:0 auto 8px;max-width:190px}.login h1{text-align:center}
+.pw{display:flex;gap:6px}.pw button{flex:none}.wallet{background:#fff;color:var(--brown)}.wallet[aria-pressed=true]{background:var(--brown);color:#fff}
+.demo{background:#fbf0da;border-bottom:1px solid #e5c98a;padding:5px 14px;text-align:center;font-size:.85rem}
+#toast{position:fixed;inset-inline:12px;bottom:14px;margin:auto;max-width:520px;background:var(--brown);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:3000;white-space:pre-line}#toast.bad{background:var(--red)}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;z-index:2000;overflow:auto}.modal>div{background:#fff;border-radius:12px;padding:16px;width:min(620px,100%)}
+.bell{position:relative;background:transparent;border-color:var(--tan)}.bell b{position:absolute;top:-7px;left:-7px;background:var(--red);border-radius:99px;font-size:.75rem;padding:0 6px}
+.menu{display:none}
+@media(max-width:800px){.menu{display:inline-block;background:transparent;border-color:var(--tan)}nav{display:none;position:fixed;top:60px;bottom:0;right:0;background:#fff;overflow:auto;z-index:1500;box-shadow:-4px 0 14px #0003}nav.open{display:block}main{padding:10px}.two{grid-template-columns:1fr}header .who{display:none}}
+@media print{header,nav,.demo,.noprint,#toast{display:none!important}body{background:#fff;font-size:12px}.card{border:0;padding:0}tr{break-inside:avoid}}
+.mapnote{direction:rtl;background:#fff;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:6px 10px;max-width:280px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<img id="logo" hidden alt="" src="data:image/png;base64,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">
+<script>
+/* اترك الرابط فارغاً إذا كانت الصفحة داخل Apps Script.
+   ضع رابط /exec هنا فقط إذا استضفت الصفحة على خادم آخر. */
+window.FO_CONFIG = { apiUrl: '' };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>/* النواة المشتركة: كل قواعد العمل والصلاحيات. تعمل في Apps Script (الخادم) وفي المتصفح (الوضع التجريبي فقط). */
+var FO = (function () {
+  var IDLE_MS = 10 * 60 * 1000, MAX_FAILS = 3, TZ_MS = 3 * 3600 * 1000;
+  var ADMIN_MOBILE = '0530342413';
+  var ROLES = { admin: 'مسؤول النظام', inspector: 'المراقب', supervisor: 'المشرف', manager: 'المدير المباشر', authorizer: 'المدير المعتمد', camera: 'مراقب الكاميرات', equipment: 'مراقب المعدات' };
+  var CHAINS = { visit: ['supervisor', 'manager', 'authorizer'], camera: ['supervisor', 'manager', 'authorizer'], equipment: ['supervisor', 'manager'] };
+  var CREATOR = { visit: 'inspector', camera: 'camera', equipment: 'equipment' };
+  var PREFIX = { visit: 'V', camera: 'C', equipment: 'E' };
+  var EQ_STATES = ['صالحة', 'غير صالحة', 'تحتاج صيانة'];
+
+  /* أعمدة قاعدة البيانات. :n رقم، :b منطقي، :j بيانات مركبة */
+  var SCHEMA = {
+    users: 'id username name mobile email role status supervisorId managerId authorizerId scopeIds:j canArchive:b mustChange:b createdAt',
+    requests: 'id number type status createdBy createdByName createdAt updatedAt completedAt assigneeId supervisorId managerId authorizerId categoryId categoryName items:j notes lat:n lng:n accuracy:n scopeId data:j photos:j history:j removedFromMap:b',
+    categories: 'id name color visibleRoles:j visibleUsers:j subs:j', scopes: 'id name polygon:j',
+    cameras: 'id name site qty:n lat:n lng:n status faultyCount:n lastCheck', equipment: 'id name number status out:b',
+    alerts: 'id requestId number toId at message', audit: 'id at userId userName action detail',
+    auth: 'id salt hash tempHash tempExp:n fails:n lastRecovery:n', sessions: 'id userId lastSeen:n', counters: 'id n:n'
+  };
+
+  function sha256(str) {
+    var bytes = [], i, c, s = unescape(encodeURIComponent(str));
+    for (i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i));
+    var K = [], H = [], n = 2, found = 0;
+    function frac(x) { return ((x - Math.floor(x)) * 4294967296) | 0; }
+    while (found < 64) {
+      for (c = 2; c * c <= n; c++) if (n % c === 0) break;
+      if (c * c > n) { if (found < 8) H[found] = frac(Math.pow(n, 1 / 2)); K[found++] = frac(Math.pow(n, 1 / 3)); }
+      n++;
+    }
+    var len = bytes.length * 8; bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (i = 7; i >= 0; i--) bytes.push(i >= 4 ? 0 : (len >>> (i * 8)) & 255);
+    function r(x, k) { return (x >>> k) | (x << (32 - k)); }
+    for (var o = 0; o < bytes.length; o += 64) {
+      var w = [];
+      for (i = 0; i < 16; i++) w[i] = (bytes[o + 4 * i] << 24) | (bytes[o + 4 * i + 1] << 16) | (bytes[o + 4 * i + 2] << 8) | bytes[o + 4 * i + 3];
+      for (i = 16; i < 64; i++) w[i] = (w[i - 16] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
+      var a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+        var t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & cc) ^ (b & cc))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+      }
+      H = [H[0] + a | 0, H[1] + b | 0, H[2] + cc | 0, H[3] + d | 0, H[4] + e | 0, H[5] + f | 0, H[6] + g | 0, H[7] + h | 0];
+    }
+    return H.map(function (x) { return ('0000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  /* يقبل الأرقام العربية ويتجاهل المسافات في أول النص وآخره */
+  function cleanPassword(v) { return String(v == null ? '' : v).replace(/[٠-٩۰-۹]/g, function (d) { return String(d.charCodeAt(0) & 15); }).trim(); }
+  function stretch(pw, salt) { var h = salt + '|' + pw; for (var i = 0; i < 1500; i++) h = sha256(h + salt); return h; }
+
+  function inPolygon(lat, lng, poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var yi = poly[i][0], xi = poly[i][1], yj = poly[j][0], xj = poly[j][1];
+      if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  /* أيام العمل (الأحد-الخميس) المنقضية بعد يوم آخر إجراء */
+  function businessDaysSince(iso, now) {
+    var d = Math.floor((Date.parse(iso) + TZ_MS) / 864e5), end = Math.floor((now + TZ_MS) / 864e5), n = 0;
+    for (var x = d + 1; x <= end; x++) { var wd = (x + 4) % 7; if (wd !== 5 && wd !== 6) n++; }
+    return n;
+  }
+  function isOverdue(r, now) { return r.status !== 'completed' && businessDaysSince(r.updatedAt, now) > 3; }
+
+  function fail(msg, code) { var e = new Error(msg); e.userError = true; e.code = code || 'error'; throw e; }
+  function need(cond, msg, code) { if (!cond) fail(msg, code); }
+  function str(v, label, required, max) {
+    v = v == null ? '' : String(v).trim();
+    need(!required || v, 'الحقل مطلوب: ' + label);
+    need(v.length <= (max || 1000), 'النص أطول من المسموح: ' + label);
+    return v;
+  }
+  function coord(a) {
+    var lat = Number(a.lat), lng = Number(a.lng);
+    need(a.lat !== '' && a.lat != null && a.lng !== '' && a.lng != null && isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180, 'يجب تسجيل إحداثيات الموقع');
+    return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
+  }
+  function by(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+
+  function create(env) {
+    var db = env.db;
+    function nowIso() { return new Date(env.now()).toISOString(); }
+    function log(user, action, detail) {
+      db.put('audit', { id: env.uuid(), at: nowIso(), userId: user ? user.id : '', userName: user ? user.name : '', action: action, detail: String(detail || '').slice(0, 500) });
+    }
+    function setPassword(userId, pw) {
+      var salt = env.uuid();
+      db.put('auth', { id: userId, salt: salt, hash: stretch(cleanPassword(pw), salt), tempHash: '', tempExp: 0, fails: 0, lastRecovery: 0 });
+    }
+    function checkNewPassword(pw) { need(cleanPassword(pw).length >= 8, 'كلمة المرور 8 أحرف على الأقل'); return cleanPassword(pw); }
+    function dropSessions(userId) { db.all('sessions').filter(function (s) { return s.userId === userId; }).forEach(function (s) { db.del('sessions', s.id); }); }
+    function pub(u) {
+      return { id: u.id, username: u.username, name: u.name, mobile: u.mobile, email: u.email, role: u.role, status: u.status, supervisorId: u.supervisorId, managerId: u.managerId, authorizerId: u.authorizerId, scopeIds: u.scopeIds || [], canArchive: !!u.canArchive, mustChange: !!u.mustChange };
+    }
+    function findUser(key) {
+      key = String(key || '').trim().toLowerCase();
+      return db.all('users').filter(function (u) { return key && (u.username.toLowerCase() === key || u.mobile === key || (u.email || '').toLowerCase() === key); })[0];
+    }
+
+    function setupAdmin(password, email) {
+      need(!db.all('users').some(function (u) { return u.role === 'admin'; }), 'مسؤول النظام موجود مسبقاً');
+      var u = { id: env.uuid(), username: ADMIN_MOBILE, name: 'مسؤول النظام', mobile: ADMIN_MOBILE, email: email || '', role: 'admin', status: 'active', supervisorId: '', managerId: '', authorizerId: '', scopeIds: [], canArchive: true, mustChange: true, createdAt: nowIso() };
+      db.put('users', u); setPassword(u.id, password);
+      var seed = [['صيانة الطرق والكهرباء', '#a4642c', ['الإنارة', 'كابلات مكشوفة', 'كابلات مسروقة']],
+        ['النظافة والإصحاح البيئي', '#2f7d5b', ['النظافة العامة للحدائق', 'نظافة دورات المياه', 'بلاط يحتاج صيانة', 'خزانات مياه مكشوفة', 'النظافة العامة للأحياء']],
+        ['المباني والمرافق العامة', '#2c6e9b', []]];
+      seed.forEach(function (c) {
+        db.put('categories', { id: env.uuid(), name: c[0], color: c[1], visibleRoles: [], visibleUsers: [], subs: c[2].map(function (n) { return { id: env.uuid(), name: n }; }) });
+      });
+      ['تثليث', 'القيرة', 'الزرق', 'الحمضة', 'جاش'].forEach(function (n, i) { db.put('scopes', { id: 'scope' + (i + 1), name: n, polygon: [] }); });
+      log(u, 'تهيئة النظام', '');
+    }
+
+    function categoryVisible(c, u) {
+      if (u.role === 'admin' || (!c.visibleRoles.length && !c.visibleUsers.length)) return true;
+      return c.visibleRoles.indexOf(u.role) >= 0 || c.visibleUsers.indexOf(u.id) >= 0;
+    }
+    function canSee(r, u) {
+      if (u.role === 'admin' || r.createdBy === u.id || r.assigneeId === u.id) return true;
+      var ok = false;
+      if (u.role === 'supervisor') ok = r.supervisorId === u.id;
+      if (u.role === 'manager') ok = r.managerId === u.id || !r.managerId;
+      if (u.role === 'authorizer') ok = r.type !== 'equipment' && (r.authorizerId === u.id || !r.authorizerId);
+      if (ok && r.categoryId) { var c = by(db.all('categories'), r.categoryId); if (c) ok = categoryVisible(c, u); }
+      return ok;
+    }
+    function canAct(r, u) {
+      if (CHAINS[r.type].indexOf(r.status) < 0 || r.createdBy === u.id) return false;
+      if (u.role !== r.status) return false;
+      return r.assigneeId ? r.assigneeId === u.id : true;
+    }
+    function stageAssignee(r, stage) { return r[stage + 'Id'] || ''; }
+    function addHistory(r, u, action, note) { r.history.push({ at: nowIso(), by: u.id, byName: u.name, role: u.role, action: action, note: note || '' }); r.updatedAt = nowIso(); }
+    function nextNumber(type) {
+      var year = new Date(env.now() + TZ_MS).getUTCFullYear(), key = PREFIX[type] + '-' + year;
+      var c = by(db.all('counters'), key) || { id: key, n: 0 };
+      c = { id: key, n: Number(c.n) + 1 }; db.put('counters', c);
+      return key + '-' + ('00000' + c.n).slice(-6);
+    }
+    function savePhotos(list) {
+      need(Array.isArray(list) && list.length <= 4, 'الحد الأقصى 4 صور');
+      list.forEach(function (p) { need(typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p) && p.length < 4e6, 'صورة غير صالحة أو كبيرة جداً'); });
+      return list.map(function (p) { return env.savePhoto(p); });
+    }
+
+    /* يتحقق من محتوى الطلب حسب نوعه ويعيد الحقول المعتمدة */
+    function buildContent(type, a, u, existing) {
+      var out = { notes: str(a.notes, 'ملاحظات', false) }, photos = (a.photos || []), kept = existing ? existing.photos : [];
+      var hasPhoto = photos.length > 0 || kept.length > 0;
+      if (type === 'visit') {
+        var cat = by(db.all('categories'), a.categoryId);
+        need(cat && categoryVisible(cat, u), 'اختر التصنيف الرئيسي');
+        need(cat.subs.length, 'لم يُعرّف مسؤول النظام بنوداً لهذا التصنيف بعد');
+        out.categoryId = cat.id; out.categoryName = cat.name;
+        out.items = cat.subs.map(function (s) {
+          var it = (a.items || []).filter(function (x) { return x.subId === s.id; })[0];
+          need(it && (it.answer === 'yes' || it.answer === 'no'), 'اختر نعم أو لا للبند: ' + s.name);
+          return { subId: s.id, name: s.name, answer: it.answer, note: str(it.note, s.name, false, 500) };
+        });
+        need(hasPhoto, 'يجب إرفاق صورة من الموقع');
+        var p = coord(a); out.lat = p.lat; out.lng = p.lng; out.accuracy = Math.round(Number(a.accuracy) || 0);
+        var mine = db.all('scopes').filter(function (s) { return (u.scopeIds || []).indexOf(s.id) >= 0; });
+        need(mine.length, 'لم يُحدَّد لك نطاق جغرافي. راجع مسؤول النظام');
+        var hit = mine.filter(function (s) { return s.polygon.length > 2 && inPolygon(p.lat, p.lng, s.polygon); })[0];
+        need(hit, 'موقعك خارج النطاق الجغرافي المحدد لك (' + mine.map(function (s) { return s.name; }).join('، ') + ')', 'scope');
+        out.scopeId = hit.id;
+      } else if (type === 'camera') {
+        var cam = by(db.all('cameras'), a.cameraId); need(cam, 'اختر الكاميرا');
+        need(a.state === 'works' || a.state === 'faulty', 'حدد حالة الكاميرا');
+        out.data = { cameraId: cam.id, cameraName: cam.name, site: cam.site, state: a.state, faultyCount: 0 };
+        out.lat = cam.lat; out.lng = cam.lng;
+        if (a.state === 'faulty') {
+          var n = Math.floor(Number(a.faultyCount) || 1);
+          need(n >= 1 && n <= cam.qty, 'عدد الكاميرات المتعطلة غير صحيح'); out.data.faultyCount = n;
+          need(hasPhoto, 'يجب رفع صورة للعطل');
+          var q = coord(a); out.lat = q.lat; out.lng = q.lng;
+        }
+      } else {
+        var eq = by(db.all('equipment'), a.equipmentId); need(eq, 'اختر المعدة');
+        var d = { equipmentId: eq.id, equipmentName: eq.name, equipmentNumber: eq.number,
+          driver: str(a.driver, 'اسم السائق', true, 100), task: str(a.task, 'المهمة', true), destination: str(a.destination, 'الوجهة', true, 200),
+          departedAt: str(a.departedAt, 'وقت الخروج', true, 30), returnedAt: str(a.returnedAt, 'وقت العودة', false, 30), state: str(a.state, 'حالة المعدة', true, 30) };
+        need(EQ_STATES.indexOf(d.state) >= 0, 'حالة المعدة غير صحيحة');
+        need(isFinite(Date.parse(d.departedAt)), 'وقت الخروج غير صحيح');
+        need(!d.returnedAt || Date.parse(d.returnedAt) >= Date.parse(d.departedAt), 'وقت العودة يسبق وقت الخروج');
+        out.data = d;
+      }
+      out.photos = kept.concat(savePhotos(photos)).slice(-4);
+      return out;
+    }
+    function applyEffects(r, u) {
+      if (r.type === 'camera') {
+        var c = by(db.all('cameras'), r.data.cameraId);
+        if (c) { c.status = r.data.state; c.faultyCount = r.data.faultyCount; c.lastCheck = nowIso(); db.put('cameras', c); }
+      }
+      if (r.type === 'equipment') {
+        var e = by(db.all('equipment'), r.data.equipmentId);
+        if (e) { e.status = r.data.state; e.out = !r.data.returnedAt; db.put('equipment', e); }
+      }
+    }
+    function route(r, u) {
+      /* حركة المعدة بلا وقت عودة تبقى مفتوحة لدى موظف المعدات */
+      if (r.type === 'equipment' && !r.data.returnedAt) { r.status = 'out'; r.assigneeId = u.id; return; }
+      r.status = 'supervisor'; r.assigneeId = r.supervisorId;
+    }
+
+    var actions = {
+      submit: function (a, u) {
+        var type = a.type; need(CHAINS[type], 'نوع غير معروف');
+        need(u.role === CREATOR[type], 'ليست لديك صلاحية إنشاء هذا الطلب', 'forbidden');
+        need(u.supervisorId, 'لم يُعيَّن لك مشرف. راجع مسؤول النظام');
+        var content = buildContent(type, a, u, null);
+        var r = { id: env.uuid(), number: nextNumber(type), type: type, createdBy: u.id, createdByName: u.name, createdAt: nowIso(), updatedAt: nowIso(), supervisorId: u.supervisorId, managerId: u.managerId, authorizerId: u.authorizerId, history: [], completedAt: '', removedFromMap: false };
+        for (var k in content) r[k] = content[k];
+        route(r, u); addHistory(r, u, r.status === 'out' ? 'تسجيل خروج' : 'إرسال', r.notes);
+        db.put('requests', r); applyEffects(r, u); log(u, 'إنشاء طلب', r.number);
+        return { number: r.number };
+      },
+      resubmit: function (a, u) {
+        var r = by(db.all('requests'), a.id);
+        need(r && r.assigneeId === u.id && (r.status === 'returned' || r.status === 'out') && u.role === CREATOR[r.type], 'لا يمكنك تعديل هذا الطلب', 'forbidden');
+        need(u.supervisorId, 'لم يُعيَّن لك مشرف');
+        var content = buildContent(r.type, a, u, r);
+        for (var k in content) r[k] = content[k];
+        r.supervisorId = u.supervisorId; r.managerId = u.managerId; r.authorizerId = u.authorizerId;
+        route(r, u); addHistory(r, u, 'إعادة إرسال', r.notes);
+        db.put('requests', r); applyEffects(r, u); log(u, 'إعادة إرسال', r.number);
+        return { number: r.number };
+      },
+      decide: function (a, u) {
+        var r = by(db.all('requests'), a.id);
+        need(r && canAct(r, u), 'ليس لديك إجراء على هذا الطلب', 'forbidden');
+        need(a.decision === 'approve' || a.decision === 'reject', 'قرار غير صحيح');
+        var note = str(a.note, 'الملاحظات (إلزامية عند القبول أو الرفض)', true);
+        var chain = CHAINS[r.type], i = chain.indexOf(r.status);
+        if (a.decision === 'reject') {
+          r.status = 'returned'; r.assigneeId = r.createdBy; addHistory(r, u, 'رفض', note);
+        } else {
+          addHistory(r, u, i === chain.length - 1 ? 'اعتماد نهائي' : 'موافقة', note);
+          if (i === chain.length - 1) { r.status = 'completed'; r.assigneeId = ''; r.completedAt = nowIso(); }
+          else { r.status = chain[i + 1]; r.assigneeId = stageAssignee(r, r.status); }
+        }
+        db.put('requests', r); log(u, a.decision === 'approve' ? 'موافقة' : 'رفض', r.number);
+        return {};
+      },
+      photo: function (a, u) {
+        var r = by(db.all('requests'), a.id);
+        need(r && (canSee(r, u) || u.canArchive && u.role !== 'supervisor') && r.photos[a.index], 'الصورة غير متاحة', 'forbidden');
+        return { data: env.getPhoto(r.photos[a.index]) };
+      },
+      search: function (a, u) {
+        need(u.role === 'admin' || u.canArchive, 'لا تملك صلاحية الأرشيف', 'forbidden');
+        var q = str(a.number, 'رقم الطلب', true, 40).toUpperCase();
+        var found = db.all('requests').filter(function (r) { return r.number.toUpperCase() === q; })[0];
+        /* قيد المشرف يبقى سارياً حتى مع صلاحية الأرشيف */
+        if (found && u.role === 'supervisor' && !canSee(found, u)) found = null;
+        log(u, 'بحث في الأرشيف', q);
+        return { request: found || null };
+      },
+      bootstrap: function (a, u) {
+        var admin = u.role === 'admin', now = env.now();
+        var reqs = db.all('requests').filter(function (r) { return canSee(r, u); });
+        reqs.forEach(function (r) { r.canAct = canAct(r, u); });
+        var ids = {}; reqs.forEach(function (r) { ids[r.id] = 1; });
+        return {
+          me: pub(u), now: now,
+          users: db.all('users').map(function (x) { return admin ? pub(x) : { id: x.id, name: x.name, role: x.role }; }),
+          requests: reqs,
+          categories: db.all('categories').filter(function (c) { return categoryVisible(c, u); }),
+          scopes: db.all('scopes').filter(function (s) { return admin || u.role !== 'inspector' || u.scopeIds.indexOf(s.id) >= 0; }),
+          cameras: db.all('cameras'), equipment: db.all('equipment'),
+          alerts: db.all('alerts').filter(function (x) { return admin || x.toId === u.id; })
+        };
+      },
+      changePassword: function (a, u, s) {
+        var pw = checkNewPassword(a.password);
+        if (!u.mustChange) { var au = by(db.all('auth'), u.id); need(stretch(cleanPassword(a.old), au.salt) === au.hash, 'كلمة المرور الحالية غير صحيحة'); }
+        dropSessions(u.id); db.put('sessions', s); setPassword(u.id, pw);
+        u.mustChange = false; db.put('users', u); log(u, 'تغيير كلمة المرور', '');
+        return {};
+      },
+      logout: function (a, u, s) { db.del('sessions', s.id); log(u, 'تسجيل خروج', ''); return {}; },
+      ping: function () { return {}; }
+    };
+
+    var adminActions = {
+      saveUser: function (a, u) {
+        var x = a.id ? by(db.all('users'), a.id) : null;
+        need(!a.id || x, 'الموظف غير موجود');
+        var isNew = !x; x = x || { id: env.uuid(), createdAt: nowIso(), mustChange: true };
+        var d = { username: str(a.username, 'اسم المستخدم', true, 40), name: str(a.name, 'الاسم', true, 100), mobile: str(a.mobile, 'الجوال', true, 15), email: str(a.email, 'البريد', false, 120), role: a.role, status: a.status || 'active', supervisorId: a.supervisorId || '', managerId: a.managerId || '', authorizerId: a.authorizerId || '', scopeIds: a.scopeIds || [], canArchive: !!a.canArchive };
+        need(ROLES[d.role], 'اختر الدور'); need(/^05\d{8}$/.test(d.mobile), 'رقم الجوال بصيغة 05xxxxxxxx');
+        need(['active', 'disabled', 'locked'].indexOf(d.status) >= 0, 'حالة غير صحيحة');
+        if (x.id === u.id) need(d.role === 'admin' && d.status === 'active', 'لا يمكنك تعطيل حسابك أو تغيير دورك');
+        db.all('users').forEach(function (o) {
+          if (o.id === x.id) return;
+          need(o.username.toLowerCase() !== d.username.toLowerCase(), 'اسم المستخدم مستخدم');
+          need(o.mobile !== d.mobile, 'رقم الجوال مسجل لموظف آخر');
+          need(!d.email || (o.email || '').toLowerCase() !== d.email.toLowerCase(), 'البريد مسجل لموظف آخر');
+        });
+        var wasStatus = x.status;
+        for (var k in d) x[k] = d[k];
+        if (a.password) { setPassword(x.id, checkNewPassword(a.password)); x.mustChange = true; dropSessions(x.id); if (x.id === u.id) x.mustChange = false; }
+        else need(!isNew && by(db.all('auth'), x.id), 'أدخل كلمة مرور مؤقتة (8 أحرف على الأقل)');
+        if (wasStatus !== 'active' && x.status === 'active') { var au = by(db.all('auth'), x.id); au.fails = 0; db.put('auth', au); }
+        if (x.status !== 'active') dropSessions(x.id);
+        db.put('users', x); log(u, isNew ? 'إضافة موظف' : 'تعديل موظف', x.name + ' (' + ROLES[x.role] + ' / ' + x.status + ')');
+        return {};
+      },
+      deleteUser: function (a, u) {
+        var x = by(db.all('users'), a.id); need(x && x.id !== u.id, 'لا يمكن الحذف');
+        need(!db.all('requests').some(function (r) { return r.status !== 'completed' && (r.assigneeId === x.id || r.createdBy === x.id || r.supervisorId === x.id || r.managerId === x.id || r.authorizerId === x.id); }), 'للموظف طلبات مفتوحة. أعد تعيينها أولاً أو عطّل الحساب');
+        dropSessions(x.id); db.del('auth', x.id); db.del('users', x.id); log(u, 'حذف موظف', x.name);
+        return {};
+      },
+      saveCategory: function (a, u) {
+        var c = a.id ? by(db.all('categories'), a.id) : null; need(!a.id || c, 'التصنيف غير موجود');
+        c = c || { id: env.uuid() };
+        c.name = str(a.name, 'اسم التصنيف', true, 100);
+        need(/^#[0-9a-fA-F]{6}$/.test(a.color), 'لون غير صحيح'); c.color = a.color;
+        c.visibleRoles = a.visibleRoles || []; c.visibleUsers = a.visibleUsers || [];
+        c.subs = (a.subs || []).map(function (s) { return { id: s.id || env.uuid(), name: str(s.name, 'البند', true, 100) }; });
+        db.put('categories', c); log(u, 'حفظ تصنيف', c.name); return {};
+      },
+      saveScope: function (a, u) {
+        var s = a.id ? by(db.all('scopes'), a.id) : null; need(!a.id || s, 'النطاق غير موجود');
+        s = s || { id: env.uuid() };
+        s.name = str(a.name, 'اسم النطاق', true, 100);
+        var poly = a.polygon || [];
+        need(poly.length === 0 || poly.length >= 3, 'المضلع يحتاج 3 نقاط على الأقل'); need(poly.length <= 1500, 'المضلع كبير جداً');
+        s.polygon = poly.map(function (p) { var c = coord({ lat: p[0], lng: p[1] }); return [c.lat, c.lng]; });
+        db.put('scopes', s); log(u, 'حفظ نطاق', s.name); return {};
+      },
+      saveCamera: function (a, u) {
+        var c = a.id ? by(db.all('cameras'), a.id) : null; need(!a.id || c, 'غير موجودة');
+        c = c || { id: env.uuid(), status: 'unknown', faultyCount: 0, lastCheck: '' };
+        var p = coord(a), qty = Math.floor(Number(a.qty)); need(qty >= 1 && qty <= 1000, 'العدد غير صحيح');
+        c.name = str(a.name, 'اسم الكاميرا', true, 100); c.site = str(a.site, 'الموقع', true, 150); c.qty = qty; c.lat = p.lat; c.lng = p.lng;
+        db.put('cameras', c); log(u, 'حفظ كاميرا', c.name); return {};
+      },
+      saveEquipment: function (a, u) {
+        var e = a.id ? by(db.all('equipment'), a.id) : null; need(!a.id || e, 'غير موجودة');
+        e = e || { id: env.uuid(), status: 'صالحة', out: false };
+        e.name = str(a.name, 'اسم المعدة', true, 100); e.number = str(a.number, 'الرقم التعريفي', true, 50);
+        need(!db.all('equipment').some(function (o) { return o.id !== e.id && o.number === e.number; }), 'الرقم التعريفي مكرر');
+        db.put('equipment', e); log(u, 'حفظ معدة', e.name + ' ' + e.number); return {};
+      },
+      remove: function (a, u) {
+        need(['categories', 'scopes', 'cameras', 'equipment', 'alerts'].indexOf(a.table) >= 0, 'غير مسموح');
+        var x = by(db.all(a.table), a.id); need(x, 'غير موجود');
+        db.del(a.table, a.id); log(u, 'حذف من ' + a.table, x.name || x.message); return {};
+      },
+      reassign: function (a, u) {
+        var r = by(db.all('requests'), a.id), to = by(db.all('users'), a.toId);
+        need(r && r.status !== 'completed', 'الطلب غير متاح'); need(to && to.status === 'active', 'الموظف غير متاح');
+        var wanted = r.status === 'returned' || r.status === 'out' ? CREATOR[r.type] : r.status;
+        need(to.role === wanted, 'يجب أن يكون الموظف بدور: ' + ROLES[wanted]);
+        r.assigneeId = to.id;
+        if (CHAINS[r.type].indexOf(r.status) >= 0) r[r.status + 'Id'] = to.id;
+        else r.createdBy = to.id, r.createdByName = to.name;
+        addHistory(r, u, 'إعادة تعيين إلى ' + to.name, str(a.note, 'ملاحظة', false));
+        db.put('requests', r); log(u, 'إعادة تعيين', r.number + ' ← ' + to.name); return {};
+      },
+      addAlert: function (a, u) {
+        var r = by(db.all('requests'), a.requestId); need(r && r.assigneeId, 'لا يوجد موظف مكلف');
+        db.put('alerts', { id: env.uuid(), requestId: r.id, number: r.number, toId: r.assigneeId, at: nowIso(), message: str(a.message, 'نص التنبيه', true, 300) });
+        log(u, 'إضافة تنبيه', r.number); return {};
+      },
+      removeFromMap: function (a, u) {
+        var r = by(db.all('requests'), a.id); need(r && r.status === 'completed', 'يمكن إزالة الزيارات المكتملة فقط');
+        r.removedFromMap = true; db.put('requests', r); log(u, 'إزالة من الخريطة', r.number); return {};
+      },
+      audit: function () { return { audit: db.all('audit') }; },
+      exportData: function (a, u) {
+        log(u, 'تنزيل نسخة Excel', '');
+        var out = {}; ['users', 'requests', 'categories', 'scopes', 'cameras', 'equipment', 'alerts', 'audit'].forEach(function (t) { out[t] = t === 'users' ? db.all(t).map(pub) : db.all(t); });
+        return { tables: out };
+      }
+    };
+
+    var publicActions = {
+      login: function (a) {
+        var key = cleanPassword(a.username).toLowerCase();
+        var everyone = db.all('users');
+        need(everyone.length, 'لم يُنشأ حساب المسؤول بعد. شغّل الدالة setup من محرر Apps Script');
+        var u = everyone.filter(function (x) { return x.username.toLowerCase() === key || x.mobile === key; })[0];
+        var bad = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        if (!u) { log(null, 'محاولة دخول فاشلة', key.slice(0, 40)); fail(bad); }
+        need(u.status !== 'locked', 'الحساب مقفل. راجع مسؤول النظام', 'locked');
+        need(u.status === 'active', 'الحساب غير مفعّل. راجع مسؤول النظام');
+        var au = by(db.all('auth'), u.id), pw = cleanPassword(a.password);
+        var ok = stretch(pw, au.salt) === au.hash;
+        if (!ok && au.tempHash && env.now() < Number(au.tempExp) && stretch(pw, au.salt) === au.tempHash) { ok = true; u.mustChange = true; db.put('users', u); }
+        if (!ok) {
+          au.fails = Number(au.fails) + 1; db.put('auth', au); log(u, 'كلمة مرور خاطئة', 'المحاولة ' + au.fails);
+          if (au.fails > MAX_FAILS) { u.status = 'locked'; db.put('users', u); dropSessions(u.id); log(u, 'قفل الحساب', ''); fail('تم قفل الحساب لتجاوز عدد المحاولات', 'locked'); }
+          fail(bad);
+        }
+        au.fails = 0; au.tempHash = ''; au.tempExp = 0; db.put('auth', au);
+        var token = env.uuid() + env.uuid();
+        db.all('sessions').filter(function (s) { return env.now() - Number(s.lastSeen) > IDLE_MS; }).forEach(function (s) { db.del('sessions', s.id); });
+        db.put('sessions', { id: sha256(token), userId: u.id, lastSeen: env.now() });
+        log(u, 'تسجيل دخول', '');
+        return { token: token, mustChange: !!u.mustChange };
+      },
+      recover: function (a) {
+        var via = a.via === 'sms' ? 'sms' : 'email', key = String(a.value || '').trim().toLowerCase();
+        var reply = { message: 'إذا كانت البيانات مسجلة فستصلك رسالة خلال دقائق' };
+        var u = db.all('users').filter(function (x) { return key && (via === 'sms' ? x.mobile === key : (x.email || '').toLowerCase() === key); })[0];
+        if (!u || u.status === 'disabled' || u.status === 'pending') return reply;
+        var au = by(db.all('auth'), u.id);
+        if (env.now() - Number(au.lastRecovery) < 5 * 60000) return reply;
+        var temp = env.uuid().replace(/-/g, '').slice(0, 10);
+        au.tempHash = stretch(temp, au.salt); au.tempExp = env.now() + 30 * 60000; au.lastRecovery = env.now(); db.put('auth', au);
+        var msg = 'الرقابة الميدانية\nاسم المستخدم: ' + u.username + '\nكلمة مرور مؤقتة (30 دقيقة): ' + temp + (u.status === 'locked' ? '\nالحساب مقفل، راجع مسؤول النظام لفتحه.' : '');
+        try { if (via === 'sms') env.sendSms(u.mobile, msg); else env.sendEmail(u.email, 'استعادة بيانات الدخول', msg); log(u, 'استعادة بيانات الدخول', via); }
+        catch (e) { log(u, 'تعذر إرسال رسالة الاستعادة', via + ': ' + e.message); }
+        return reply;
+      },
+      register: function (a) {
+        var d = { username: str(a.username, 'اسم المستخدم', true, 40), name: str(a.name, 'الاسم', true, 100), mobile: str(a.mobile, 'الجوال', true, 15), email: str(a.email, 'البريد', false, 120) };
+        need(/^05\d{8}$/.test(d.mobile), 'رقم الجوال بصيغة 05xxxxxxxx');
+        var pw = checkNewPassword(a.password), all = db.all('users');
+        need(all.filter(function (x) { return x.status === 'pending'; }).length < 30, 'طلبات التسجيل كثيرة، حاول لاحقاً');
+        need(!findUser(d.username) && !findUser(d.mobile) && !(d.email && findUser(d.email)), 'البيانات مسجلة مسبقاً');
+        var u = { id: env.uuid(), role: 'inspector', status: 'pending', supervisorId: '', managerId: '', authorizerId: '', scopeIds: [], canArchive: false, mustChange: false, createdAt: nowIso() };
+        for (var k in d) u[k] = d[k];
+        db.put('users', u); setPassword(u.id, pw); log(u, 'طلب تسجيل', '');
+        return { message: 'أُرسل طلبك وسيُفعَّل بعد موافقة مسؤول النظام' };
+      }
+    };
+
+    function handle(action, token, args) {
+      args = args || {};
+      if (publicActions.hasOwnProperty(action)) return publicActions[action](args);
+      var s = token && by(db.all('sessions'), sha256(String(token)));
+      need(s, 'انتهت الجلسة، سجّل الدخول من جديد', 'session');
+      if (env.now() - Number(s.lastSeen) > IDLE_MS) { db.del('sessions', s.id); fail('تم تسجيل الخروج لعدم النشاط 10 دقائق', 'session'); }
+      var u = by(db.all('users'), s.userId);
+      need(u && u.status === 'active', 'الحساب غير مفعّل', 'session');
+      u.scopeIds = u.scopeIds || [];
+      s = { id: s.id, userId: s.userId, lastSeen: env.now() }; db.put('sessions', s);
+      need(!u.mustChange || action === 'changePassword' || action === 'logout' || action === 'bootstrap' || action === 'ping', 'يجب تغيير كلمة المرور أولاً');
+      if (u.mustChange && action === 'bootstrap') return { me: pub(u) };
+      if (actions.hasOwnProperty(action)) return actions[action](args, u, s);
+      need(adminActions.hasOwnProperty(action), 'إجراء غير معروف');
+      need(u.role === 'admin', 'هذه الصلاحية لمسؤول النظام فقط', 'forbidden');
+      return adminActions[action](args, u);
+    }
+    return { handle: handle, setupAdmin: setupAdmin, setPassword: setPassword, log: log };
+  }
+
+  return { create: create, cleanPassword: cleanPassword, SCHEMA: SCHEMA, ROLES: ROLES, CHAINS: CHAINS, EQ_STATES: EQ_STATES, ADMIN_MOBILE: ADMIN_MOBILE, inPolygon: inPolygon, businessDaysSince: businessDaysSince, isOverdue: isOverdue, sha256: sha256 };
+})();
+if (typeof module !== 'undefined') module.exports = FO;
+</script>
+<script>(function () {
+'use strict';
+var CFG = window.FO_CONFIG || {}, GAS = !!(window.google && google.script && google.script.run), DEMO = !GAS && !CFG.apiUrl, LOGO = document.getElementById('logo').src;
+var ROUTE = 'home', S = null, token = store(sessionStorage, 'fo_token') || '', last = Date.now(), lastPing = 0, IDLE = 10 * 60000, maps = [], formPhotos = [], formLoc = null;
+var R = FO.ROLES;
+var ST = { supervisor: 'بانتظار المشرف', manager: 'بانتظار المدير المباشر', authorizer: 'بانتظار المدير المعتمد', returned: 'مُعاد بملاحظات', out: 'المعدة خارج', completed: 'مكتمل' };
+var TY = { visit: 'زيارة ميدانية', camera: 'فحص كاميرا', equipment: 'حركة معدة' };
+var CAM = { works: 'تعمل', faulty: 'بها عطل', unknown: 'لم تُفحص' };
+
+function store(st, k, v) { try { if (v === undefined) return st.getItem(k); if (v === null) st.removeItem(k); else st.setItem(k, v); } catch (e) { return null; } }
+function $(s, el) { return (el || document).querySelector(s); }
+function $$(s, el) { return [].slice.call((el || document).querySelectorAll(s)); }
+function h(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function dt(iso) { if (!iso) return '—'; var d = new Date(iso); return isNaN(d) ? h(iso) : d.toLocaleString('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' }); }
+function day(iso) { return new Date(Date.parse(iso) + 3 * 3600000).toISOString().slice(0, 10); }
+function dur(r) { var m = Math.max(0, Math.round(((r.completedAt ? Date.parse(r.completedAt) : Date.now()) - Date.parse(r.createdAt)) / 60000)); return m < 60 ? m + ' دقيقة' : m < 1440 ? Math.floor(m / 60) + ' ساعة ' + (m % 60) + ' د' : Math.floor(m / 1440) + ' يوم ' + Math.floor(m % 1440 / 60) + ' ساعة'; }
+function uname(id) { var u = S.users.filter(function (x) { return x.id === id; })[0]; return u ? u.name : '—'; }
+function find(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
+function isAdmin() { return S.me.role === 'admin'; }
+function earth(lat, lng) { return 'https://earth.google.com/web/@' + lat + ',' + lng + ',0a,600d,35y,0h,0t,0r'; }
+function earthLink(r) { return r.lat !== '' && r.lat != null ? '<a href="' + earth(Number(r.lat), Number(r.lng)) + '" target="_blank" rel="noopener">فتح في Google Earth</a>' : ''; }
+function tag(r) { var c = r.status === 'completed' ? 'g' : r.status === 'returned' ? 'r' : 'a'; return '<span class="tag ' + c + '">' + ST[r.status] + '</span>' + (FO.isOverdue(r, Date.now()) && isAdmin() ? ' <span class="tag r">⚠ متأخر</span>' : ''); }
+function toast(msg, bad) { var t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, bad ? 7000 : 5000); }
+
+/* ---------- الاتصال ---------- */
+var demoCore;
+function api(action, args) {
+  var body = JSON.stringify({ action: action, token: token, args: args || {} });
+  var offline = { error: 'تعذر الاتصال بالخادم. تأكد من الشبكة' };
+  var unwrap = function (j) { if (!j.ok) throw j; return j.result; };
+  var p;
+  if (DEMO) p = new Promise(function (res, rej) {
+    try { res(demoCore.handle(action, token, JSON.parse(JSON.stringify(args || {})))); }
+    catch (e) { if (!e.userError) console.error(e); rej({ error: e.userError ? e.message : 'خطأ: ' + e.message, code: e.code }); }
+  });
+  else if (GAS) p = new Promise(function (res, rej) {
+    google.script.run.withSuccessHandler(function (t) { res(JSON.parse(t)); }).withFailureHandler(function () { rej(offline); }).api(body);
+  }).then(unwrap);
+  else p = fetch(CFG.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+    .then(function (r) { return r.json(); }, function () { throw offline; }).then(unwrap);
+  return p.catch(function (e) {
+    if (e.code === 'session') signOut();
+    toast(e.error || 'تعذر تنفيذ العملية', true); e.shown = true; throw e;
+  });
+}
+function load() { return api('bootstrap').then(function (d) { S = d; render(); }); }
+function act(action, args, done, go) { return api(action, args).then(function (r) { closeModal(); toast(done || 'تم الحفظ'); if (go) ROUTE = go.replace('#', ''); return load().then(function () { return r; }); }); }
+function signOut(msg) { token = ''; S = null; store(sessionStorage, 'fo_token', null); closeModal(); loginView(); if (msg) toast(msg); }
+
+/* ---------- الوضع التجريبي ---------- */
+function initDemo() {
+  var KEY = 'fo_demo_v1', data = null; try { data = JSON.parse(store(localStorage, KEY)); } catch (e) {}
+  var fresh = !data; data = data || {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { toast('امتلأت مساحة التجربة في المتصفح', true); } }
+  function t(n) { return data[n] || (data[n] = []); }
+  var uid = function () { return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
+  var env = {
+    db: {
+      all: function (n) { return JSON.parse(JSON.stringify(t(n))); },
+      put: function (n, o) { var l = t(n), c = JSON.parse(JSON.stringify(o)); delete c.canAct; var i = l.findIndex(function (x) { return x.id === c.id; }); if (i < 0) l.push(c); else l[i] = c; save(); },
+      del: function (n, id) { data[n] = t(n).filter(function (x) { return x.id !== id; }); save(); }
+    },
+    now: Date.now, uuid: uid,
+    sendEmail: function (to, s, b) { alert('محاكاة بريد إلى ' + to + '\n\n' + b); }, sendSms: function (to, b) { alert('محاكاة رسالة نصية إلى ' + to + '\n\n' + b); },
+    savePhoto: function (d) { var id = uid(); env.db.put('photos', { id: id, data: d }); return id; },
+    getPhoto: function (id) { var p = find(t('photos'), id); return p ? p.data : ''; }
+  };
+  demoCore = FO.create(env);
+  if (!fresh) return;
+  demoCore.setupAdmin('Demo@1234', 'admin@example.com');
+  var admin = t('users')[0]; admin.mustChange = false;
+  var c = [19.5333, 43.5167];
+  t('scopes')[0].polygon = Array.from({ length: 24 }, function (_, i) { var a = i / 24 * 2 * Math.PI; return [+(c[0] + 0.12 * Math.sin(a)).toFixed(5), +(c[1] + 0.13 * Math.cos(a)).toFixed(5)]; });
+  [['supervisor', 'مشرف تجريبي'], ['manager', 'مدير مباشر تجريبي'], ['authorizer', 'مدير معتمد تجريبي'], ['inspector', 'مراقب تجريبي'], ['camera', 'مراقب كاميرات تجريبي'], ['equipment', 'مراقب معدات تجريبي']].forEach(function (x, i) {
+    var u = { id: uid(), username: x[0], name: x[1], mobile: '050000000' + (i + 1), email: x[0] + '@example.com', role: x[0], status: 'active', supervisorId: '', managerId: '', authorizerId: '', scopeIds: x[0] === 'inspector' ? ['scope1'] : [], canArchive: false, mustChange: false, createdAt: new Date().toISOString() };
+    t('users').push(u); demoCore.setPassword(u.id, 'Demo@1234');
+  });
+  var by = function (r) { return t('users').filter(function (u) { return u.role === r; })[0]; };
+  ['inspector', 'camera', 'equipment'].forEach(function (r) { var u = by(r); u.supervisorId = by('supervisor').id; u.managerId = by('manager').id; u.authorizerId = by('authorizer').id; });
+  env.db.put('cameras', { id: uid(), name: 'كاميرا المدخل (تجريبية)', site: 'موقع تجريبي', qty: 4, lat: 19.536, lng: 43.52, status: 'unknown', faultyCount: 0, lastCheck: '' });
+  env.db.put('equipment', { id: uid(), name: 'رافعة (تجريبية)', number: 'EQ-001', status: 'صالحة', out: false });
+  save();
+}
+
+/* ---------- الدخول ---------- */
+function loginView() {
+  maps.forEach(function (m) { m.remove(); }); maps = [];
+  var saved = store(localStorage, 'fo_user') || '';
+  $('#app').innerHTML = (DEMO ? '<div class="demo">وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط</div>' : '') +
+    '<div class="login"><img src="' + LOGO + '" alt="بلدية تثليث"><h1>الرقابة الميدانية<br><small>Field Oversight</small></h1>' +
+    '<form class="card" data-form="login"><label for="u">اسم المستخدم أو رقم الجوال</label><input id="u" name="username" autocomplete="username" required value="' + h(saved) + '">' +
+    '<label for="p">كلمة المرور</label><div class="pw"><input id="p" name="password" type="password" autocomplete="current-password" required>' +
+    '<button type="button" class="alt" data-act="eye" title="إظهار">👁</button><button type="button" class="wallet" data-act="wallet" aria-pressed="' + !!saved + '" title="حفظ اسم المستخدم وكلمة المرور">👛</button></div>' +
+    '<div class="row"><button style="flex:1">تسجيل الدخول</button></div><div class="row"><a href="#" data-act="recover">نسيت بيانات الدخول؟</a> · <a href="#" data-act="register">طلب تسجيل موظف</a></div></form>' +
+    (DEMO ? '<div class="card"><b>حسابات التجربة</b> (كلمة المرور Demo@1234)<br>المسؤول: <code>0530342413</code><br><code>inspector · supervisor · manager · authorizer · camera · equipment</code></div>' : '') + '</div>';
+}
+function changePwView(forced) {
+  var f = '<form data-form="password">' + (forced ? '<p>يجب تعيين كلمة مرور جديدة قبل المتابعة.</p>' : inp('old', 'كلمة المرور الحالية', '', 'password')) + inp('password', 'كلمة المرور الجديدة (8 أحرف على الأقل)', '', 'password') + inp('again', 'تأكيد كلمة المرور', '', 'password') + '<div class="row"><button>حفظ</button>' + (forced ? '<button type="button" class="alt" data-act="logout">خروج</button>' : '') + '</div></form>';
+  if (forced) $('#app').innerHTML = '<div class="login card"><h2>تغيير كلمة المرور</h2>' + f + '</div>'; else modal('تغيير كلمة المرور', f);
+}
+
+/* ---------- عناصر مشتركة ---------- */
+function inp(n, label, v, type, extra) { return '<label>' + label + '</label><input name="' + n + '" type="' + (type || 'text') + '" value="' + h(v) + '" ' + (extra || '') + '>'; }
+function area(n, label, v, extra) { return '<label>' + label + '</label><textarea name="' + n + '" maxlength="1000" ' + (extra || '') + '>' + h(v) + '</textarea>'; }
+function opts(list, sel, empty) { return (empty !== undefined ? '<option value="">' + empty + '</option>' : '') + list.map(function (o) { return '<option value="' + h(o[0]) + '"' + (o[0] === sel ? ' selected' : '') + '>' + h(o[1]) + '</option>'; }).join(''); }
+function sel(n, label, list, v, empty, extra) { return '<label>' + label + '</label><select name="' + n + '" ' + (extra || '') + '>' + opts(list, v, empty) + '</select>'; }
+function checks(n, list, chosen) { return '<div class="checks">' + list.map(function (o) { return '<label><input type="checkbox" name="' + n + '" value="' + h(o[0]) + '"' + ((chosen || []).indexOf(o[0]) >= 0 ? ' checked' : '') + '>' + h(o[1]) + '</label>'; }).join('') + '</div>'; }
+function table(head, rows, empty) { return rows.length ? '<div class="scroll"><table><thead><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : '<p>' + (empty || 'لا توجد بيانات') + '</p>'; }
+function bars(pairs, max) { max = max || Math.max.apply(null, pairs.map(function (p) { return p[1]; }).concat(1)); return pairs.length ? pairs.map(function (p) { return '<div class="bar"><span>' + h(p[0]) + '</span><i><u style="width:' + Math.min(100, p[1] / max * 100) + '%;' + (p[2] ? 'background:' + p[2] : '') + '"></u></i><b>' + (p[3] || p[1]) + '</b></div>'; }).join('') : '<p>لا توجد بيانات</p>'; }
+function btn(a, label, id, cls) { return '<button type="button" class="' + (cls || 'alt sm') + '" data-act="' + a + '" data-id="' + h(id || '') + '">' + label + '</button>'; }
+function modal(title, body) { closeModal(); var d = document.createElement('div'); d.className = 'modal'; d.innerHTML = '<div><div class="row" style="margin:0 0 8px;justify-content:space-between"><h2>' + title + '</h2>' + btn('close', '✕') + '</div>' + body + '</div>'; document.body.appendChild(d); }
+function closeModal() { $$('.modal').forEach(function (m) { m.remove(); }); maps = maps.filter(function (m) { if (document.contains(m.getContainer())) return true; m.remove(); return false; }); }
+function reqRows(list, extra) {
+  return table(['الرقم', 'النوع', 'المُنشئ', 'المكلَّف', 'الحالة', 'تاريخ الإنشاء', 'المدة'].concat(extra ? [''] : []), list.slice().sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; }).map(function (r) {
+    return ['<a href="#req/' + r.id + '">' + r.number + '</a>', TY[r.type], h(r.createdByName), r.assigneeId ? h(uname(r.assigneeId) === '—' ? R[r.status] || '—' : uname(r.assigneeId)) : (r.status === 'completed' ? '—' : h(R[r.status] || '—')), tag(r), dt(r.createdAt), dur(r)].concat(extra ? [extra(r)] : []);
+  }), 'لا توجد طلبات');
+}
+
+/* ---------- الخرائط ---------- */
+function mkMap(el, center, zoom) {
+  var m = L.map(el, { zoomAnimation: false }).setView(center || [19.5333, 43.5167], zoom || 10);
+  var sat = L.tileLayer(CFG.satelliteTiles || 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri', referrerPolicy: 'strict-origin-when-cross-origin' }).addTo(m);
+  var street = L.tileLayer(CFG.streetTiles || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap', referrerPolicy: 'strict-origin-when-cross-origin' });
+  L.control.layers({ 'صور جوية': sat, 'خريطة': street }).addTo(m);
+  var loaded = 0, failed = 0, note;
+  [sat, street].forEach(function (layer) {
+    layer.on('tileload', function () { loaded++; if (note) { note.remove(); note = null; } });
+    layer.on('tileerror', function () {
+      failed++;
+      if (loaded || failed < 4) return;
+      if (m.hasLayer(sat)) { failed = 0; m.removeLayer(sat); street.addTo(m); return; }
+      if (!note) { note = L.control({ position: 'bottomleft' }); note.onAdd = function () { var d = L.DomUtil.create('div', 'mapnote'); d.textContent = 'تعذر تحميل صور الخريطة. تحقق من الإنترنت أو من حجب الشبكة لمواقع الخرائط'; return d; }; note.addTo(m); }
+    });
+  });
+  maps.push(m); setTimeout(function () { if (maps.indexOf(m) >= 0) m.invalidateSize(); }, 60);
+  return m;
+}
+function dot(lat, lng, color) { return L.circleMarker([lat, lng], { radius: 9, color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 }); }
+function drawScopes(m, list) { var g = []; list.forEach(function (s) { if (s.polygon.length > 2) g.push(L.polygon(s.polygon, { color: '#c8b5a0', weight: 2, fillOpacity: .08 }).bindTooltip(h(s.name)).addTo(m)); }); return g; }
+function fit(m, layers) { if (layers.length) m.fitBounds(L.featureGroup(layers).getBounds().pad(.15), { maxZoom: 15 }); }
+
+/* ---------- ملفات Google Earth ---------- */
+function unzipKml(buf) {
+  var v = new DataView(buf), e = buf.byteLength - 22;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) return Promise.reject(new Error('ملف KMZ غير صالح'));
+  var p = v.getUint32(e + 16, true), n = v.getUint16(e + 10, true);
+  for (var i = 0; i < n; i++) {
+    var method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), skip = v.getUint16(p + 30, true) + v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
+    var name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl));
+    if (/\.kml$/i.test(name)) {
+      var start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), data = new Uint8Array(buf, start, size);
+      if (!method) return Promise.resolve(new TextDecoder().decode(data));
+      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    }
+    p += 46 + nl + skip;
+  }
+  return Promise.reject(new Error('لا يوجد KML داخل الملف'));
+}
+function parseKml(text) {
+  var doc = new DOMParser().parseFromString(text, 'text/xml'), out = { polygons: [], points: [] };
+  function coords(el) { var c = el && el.getElementsByTagName('coordinates')[0]; return c ? c.textContent.trim().split(/\s+/).map(function (t) { var p = t.split(','); return [+(+p[1]).toFixed(6), +(+p[0]).toFixed(6)]; }).filter(function (p) { return isFinite(p[0]) && isFinite(p[1]); }) : []; }
+  [].forEach.call(doc.getElementsByTagName('Placemark'), function (pm) {
+    var n = pm.getElementsByTagName('name')[0]; n = n ? n.textContent.trim() : 'بدون اسم';
+    [].forEach.call(pm.getElementsByTagName('Polygon'), function (pg) {
+      var c = coords(pg.getElementsByTagName('outerBoundaryIs')[0]);
+      if (c.length > 3) { c.pop(); var step = Math.ceil(c.length / 1000); if (step > 1) c = c.filter(function (_, i) { return i % step === 0; }); out.polygons.push({ name: n, pts: c }); }
+    });
+    [].forEach.call(pm.getElementsByTagName('Point'), function (pt) { var c = coords(pt)[0]; if (c) out.points.push({ name: n, lat: c[0], lng: c[1] }); });
+  });
+  return out;
+}
+function readKml(file) { return file.arrayBuffer().then(function (b) { return /\.kmz$/i.test(file.name) ? unzipKml(b) : new TextDecoder().decode(b); }).then(parseKml).catch(function (e) { toast(e.message, true); throw e; }); }
+
+/* ---------- Excel ---------- */
+function crc(b) { var c, t = crc.t; if (!t) { t = crc.t = []; for (var n = 0; n < 256; n++) { c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } } c = 0xffffffff; for (var i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zip(files) {
+  var enc = new TextEncoder(), parts = [], central = [], off = 0;
+  function rec(size, fields) { var b = new Uint8Array(size), v = new DataView(b.buffer); fields.forEach(function (f) { v['setUint' + f[1] * 8](f[0], f[2], true); }); return b; }
+  files.forEach(function (f) {
+    var name = enc.encode(f[0]), data = enc.encode(f[1]), c = crc(data);
+    var lh = rec(30, [[0, 4, 0x04034b50], [4, 2, 20], [14, 4, c], [18, 4, data.length], [22, 4, data.length], [26, 2, name.length]]);
+    var ch = rec(46, [[0, 4, 0x02014b50], [4, 2, 20], [6, 2, 20], [16, 4, c], [20, 4, data.length], [24, 4, data.length], [28, 2, name.length], [42, 4, off]]);
+    parts.push(lh, name, data); central.push(ch, name); off += 30 + name.length + data.length;
+  });
+  var csize = central.reduce(function (a, b) { return a + b.length; }, 0);
+  return new Blob(parts.concat(central, [rec(22, [[0, 4, 0x06054b50], [8, 2, files.length], [10, 2, files.length], [12, 4, csize], [16, 4, off]])]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xlsx(tables) {
+  var names = Object.keys(tables), x = function (s) { return h(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')); }, head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  var files = [['[Content_Types].xml', head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' + names.map(function (_, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>'],
+    ['_rels/.rels', head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + names.map(function (n, i) { return '<sheet name="' + n + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels', head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + names.map(function (_, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') + '</Relationships>']];
+  names.forEach(function (n, i) {
+    var cols = FO.SCHEMA[n].split(' ').map(function (c) { return c.split(':')[0]; });
+    var rows = [cols].concat(tables[n].map(function (o) { return cols.map(function (c) { var v = o[c]; return v == null ? '' : typeof v === 'object' ? JSON.stringify(v).slice(0, 32000) : v; }); }));
+    files.push(['xl/worksheets/sheet' + (i + 1) + '.xml', head + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><sheetData>' + rows.map(function (r) { return '<row>' + r.map(function (v) { return '<c t="inlineStr"><is><t xml:space="preserve">' + x(v) + '</t></is></c>'; }).join('') + '</row>'; }).join('') + '</sheetData></worksheet>']);
+  });
+  return zip(files);
+}
+function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }
+
+/* ---------- الصفحات ---------- */
+function pages() {
+  var r = S.me.role, adm = r === 'admin', p = [['home', 'لوحة المؤشرات']];
+  if (r === 'inspector') p.push(['new', 'زيارة جديدة']);
+  if (r === 'camera') p.push(['camcheck', 'فحص كاميرا']);
+  if (r === 'equipment') p.push(['eqmove', 'حركة معدة']);
+  p.push(['inbox', 'الطلبات']);
+  if (['admin', 'inspector', 'supervisor', 'manager', 'authorizer'].indexOf(r) >= 0) p.push(['map', 'خريطة الزيارات']);
+  if (adm || S.me.canArchive) p.push(['archive', 'أرشيف الزيارات']);
+  if (adm || r === 'camera') p.push(['cameras', 'كاميرات المراقبة']);
+  if (adm || r === 'equipment') p.push(['equipment', 'المعدات']);
+  if (adm) p.push(['users', 'الموظفون والصلاحيات'], ['categories', 'التصنيفات'], ['scopes', 'النطاقات الجغرافية'], ['reassign', 'إعادة التعيين'], ['reports', 'تقارير الموظفين'], ['audit', 'سجل العمليات والدخول'], ['backup', 'النسخ الاحتياطي']);
+  return p;
+}
+function inbox() { return S.requests.filter(function (r) { return r.canAct || (r.assigneeId === S.me.id && (r.status === 'returned' || r.status === 'out')); }); }
+
+var VIEWS = {
+  home: function () {
+    var v = S.requests.filter(function (r) { return r.type === 'visit'; }), now = Date.now();
+    var over = S.requests.filter(function (r) { return FO.isOverdue(r, now); });
+    var count = function (l, f) { var o = {}; l.forEach(function (x) { var k = f(x); o[k] = (o[k] || 0) + 1; }); return o; };
+    var days = []; for (var i = 13; i >= 0; i--) days.push(day(new Date(now - i * 864e5).toISOString()));
+    var byDay = count(v, function (r) { return day(r.createdAt); }), bySup = count(v, function (r) { return uname(r.supervisorId); }), flow = count(v, function (r) { return r.status; });
+    var today = days[13], weekStart = day(new Date(now - new Date(now + 3 * 3600000).getUTCDay() * 864e5).toISOString());
+    var insp = S.me.role === 'inspector' ? [S.me] : S.users.filter(function (u) { return u.role === 'inspector' && (isAdmin() ? u.status === 'active' : v.some(function (r) { return r.createdBy === u.id; })); });
+    var target = table(['المراقب', 'اليوم (5)', 'الأسبوع (25)', 'الشهر (100)'], insp.map(function (u) {
+      var mine = v.filter(function (r) { return r.createdBy === u.id; }).map(function (r) { return day(r.createdAt); });
+      var cell = function (n, t) { return '<span class="tag ' + (n >= t ? 'g' : 'a') + '">' + n + ' / ' + t + '</span>'; };
+      return [h(u.name), cell(mine.filter(function (d) { return d === today; }).length, 5), cell(mine.filter(function (d) { return d >= weekStart; }).length, 25), cell(mine.filter(function (d) { return d.slice(0, 7) === today.slice(0, 7); }).length, 100)];
+    }));
+    var camN = { works: 0, faulty: 0, unknown: 0 }; S.cameras.forEach(function (c) { var f = c.status === 'faulty' ? Number(c.faultyCount) || 0 : 0; camN.faulty += f; camN[c.status === 'unknown' ? 'unknown' : 'works'] += c.qty - f; });
+    var eq = count(S.equipment, function (e) { return e.status; });
+    var myAlerts = S.alerts.length ? '<div class="card"><h2>🔔 التنبيهات</h2>' + table(['الطلب', 'التنبيه', 'إلى', 'التاريخ', ''], S.alerts.map(function (a) { return ['<a href="#req/' + a.requestId + '">' + h(a.number) + '</a>', h(a.message), h(uname(a.toId)), dt(a.at), isAdmin() ? btn('delAlert', 'حذف', a.id) : '']; })) + '</div>' : '';
+    var k = function (label, n) { return '<div class="card kpi">' + label + '<b>' + n + '</b></div>'; };
+    return '<h1>لوحة المؤشرات</h1><div class="grid">' + k('إجمالي الزيارات', v.length) + k('قيد التنفيذ', v.filter(function (r) { return r.status !== 'completed'; }).length) + k('مكتملة', flow.completed || 0) + k('بانتظار إجرائي', inbox().length) + (isAdmin() ? k('⚠ متأخرة أكثر من 3 أيام عمل', over.length) : '') + '</div>' + myAlerts +
+      '<div class="two"><div class="card"><h2>سير العمل</h2>' + bars(['supervisor', 'manager', 'authorizer', 'returned', 'completed'].map(function (s) { return [ST[s], flow[s] || 0]; })) + '</div><div class="card"><h2>الزيارات حسب المشرف</h2>' + bars(Object.keys(bySup).map(function (n) { return [n, bySup[n]]; })) + '</div>' +
+      '<div class="card"><h2>الزيارات اليومية (آخر 14 يوماً)</h2>' + bars(days.map(function (d) { return [d.slice(5), byDay[d] || 0]; })) + '</div><div class="card"><h2>حالة الكاميرات</h2>' + bars([['تعمل', camN.works, '#2e7d4f'], ['متعطلة', camN.faulty, '#c0392b'], ['لم تُفحص', camN.unknown, '#c8b5a0']]) + '<h2 style="margin-top:14px">ملخص المعدات</h2>' + bars(FO.EQ_STATES.map(function (s) { return [s, eq[s] || 0]; })) + '<p>خارج المقر الآن: <b>' + S.equipment.filter(function (e) { return e.out; }).length + '</b></p></div></div>' +
+      (insp.length ? '<div class="card"><h2>المستهدف (الجمعة والسبت اختياريان)</h2>' + target + '</div>' : '') +
+      '<div class="card"><h2>تفاصيل الزيارات ومدتها والمكلَّف بها</h2>' + reqRows(v.slice(-100)) + '</div>';
+  },
+  inbox: function () {
+    var mine = inbox();
+    return '<h1>الطلبات</h1><div class="card"><h2>بانتظار إجرائي</h2>' + reqRows(mine) + '</div><div class="card"><h2>جميع الطلبات المتاحة لي</h2>' + reqRows(S.requests) + '</div>';
+  },
+  req: function (id) {
+    var r = find(S.requests, id); if (!r) return '<p>الطلب غير متاح.</p>';
+    return detail(r, true);
+  },
+  new: function (id) { return visitForm(id && find(S.requests, id)); },
+  camcheck: function (id) { return cameraForm(id && find(S.requests, id)); },
+  eqmove: function (id) { return equipmentForm(id && find(S.requests, id)); },
+  map: function () {
+    return '<h1>خريطة الزيارات</h1><div class="card"><p><span class="tag r">● قيد التنفيذ</span> <span class="tag g">● مكتملة</span> — اضغط على النقطة لعرض بيانات الزيارة. ' + btn('kmlOut', 'تصدير KML إلى Google Earth') + '</p><div class="map" id="vmap"></div></div>';
+  },
+  archive: function () {
+    return '<h1>أرشيف الزيارات</h1><form class="card" data-form="search">' + inp('number', 'رقم الطلب', '', 'text', 'placeholder="V-' + new Date().getFullYear() + '-000001" required dir="ltr"') + '<div class="row"><button>بحث</button></div></form><div id="found"></div>';
+  },
+  cameras: function () {
+    return '<h1>كاميرات المراقبة</h1>' + (isAdmin() ? '<div class="row noprint" style="margin:0 0 10px">' + btn('camEdit', '+ إضافة موقع كاميرات', '', ' ') + '<label class="btn alt" style="margin:0">استيراد من Google Earth (KML/KMZ)<input type="file" accept=".kml,.kmz" data-change="camImport" hidden></label></div>' : '') +
+      '<div class="card"><div class="map small" id="cmap"></div></div><div class="card">' + table(['الكاميرا', 'الموقع', 'العدد', 'الحالة', 'آخر فحص', 'الخريطة'].concat(isAdmin() ? [''] : []), S.cameras.map(function (c) {
+        return [h(c.name), h(c.site), c.qty, '<span class="tag ' + (c.status === 'faulty' ? 'r' : c.status === 'works' ? 'g' : '') + '">' + CAM[c.status] + (c.status === 'faulty' ? ' (' + c.faultyCount + ')' : '') + '</span>', dt(c.lastCheck), earthLink(c)].concat(isAdmin() ? [btn('camEdit', 'تعديل', c.id) + ' ' + btn('del', 'حذف', 'cameras:' + c.id)] : []);
+      })) + '</div>';
+  },
+  equipment: function () {
+    return '<h1>لوحة المعدات</h1>' + (isAdmin() ? '<div class="row" style="margin:0 0 10px">' + btn('eqEdit', '+ إضافة معدة', '', ' ') + '</div>' : '') + '<div class="card">' + table(['المعدة', 'الرقم التعريفي', 'الحالة', 'الموقع'].concat(isAdmin() ? [''] : []), S.equipment.map(function (e) {
+      return [h(e.name), h(e.number), h(e.status), e.out ? '<span class="tag a">خارج</span>' : '<span class="tag g">في المقر</span>'].concat(isAdmin() ? [btn('eqEdit', 'تعديل', e.id) + ' ' + btn('del', 'حذف', 'equipment:' + e.id)] : []);
+    })) + '</div><div class="card"><h2>سجل الحركة</h2>' + table(['الرقم', 'المعدة', 'السائق', 'المهمة', 'الوجهة', 'الخروج', 'العودة', 'الحالة'], S.requests.filter(function (r) { return r.type === 'equipment'; }).reverse().map(function (r) { var d = r.data; return ['<a href="#req/' + r.id + '">' + r.number + '</a>', h(d.equipmentName) + ' (' + h(d.equipmentNumber) + ')', h(d.driver), h(d.task), h(d.destination), dt(d.departedAt), dt(d.returnedAt), tag(r)]; })) + '</div>';
+  },
+  users: function () {
+    return '<h1>الموظفون والصلاحيات</h1><div class="row" style="margin:0 0 10px">' + btn('userEdit', '+ إضافة موظف', '', ' ') + '</div><div class="card">' + table(['الاسم', 'المستخدم', 'الجوال', 'الدور', 'الحالة', 'الأرشيف', ''], S.users.map(function (u) {
+      var st = { active: ['g', 'مفعّل'], locked: ['r', 'مقفل'], disabled: ['r', 'معطّل'], pending: ['a', 'بانتظار الموافقة'] }[u.status];
+      return [h(u.name), h(u.username), h(u.mobile), R[u.role], '<span class="tag ' + st[0] + '">' + st[1] + '</span>', u.canArchive ? '✓' : '', btn('userEdit', 'تعديل', u.id) + (u.status !== 'active' ? ' ' + btn('userOn', u.status === 'locked' ? 'فتح القفل' : u.status === 'pending' ? 'اعتماد' : 'تفعيل', u.id) : u.id !== S.me.id ? ' ' + btn('userOff', 'تعطيل', u.id) : '') + (u.id !== S.me.id ? ' ' + btn('userDel', 'حذف', u.id) : '')];
+    })) + '</div>';
+  },
+  categories: function () {
+    return '<h1>التصنيفات الرئيسية والفرعية</h1><div class="row" style="margin:0 0 10px">' + btn('catEdit', '+ تصنيف رئيسي', '', ' ') + '</div>' + S.categories.map(function (c) {
+      var who = c.visibleRoles.map(function (x) { return R[x]; }).concat(c.visibleUsers.map(uname));
+      return '<div class="card" style="border-inline-start:8px solid ' + h(c.color) + '"><h2>' + h(c.name) + '</h2><p>' + (c.subs.map(function (s) { return '<span class="tag">' + h(s.name) + '</span>'; }).join(' ') || 'لا توجد بنود بعد') + '</p><p>الظهور: ' + h(who.join('، ') || 'الجميع') + '</p>' + btn('catEdit', 'تعديل', c.id) + ' ' + btn('del', 'حذف', 'categories:' + c.id) + '</div>';
+    }).join('');
+  },
+  scopes: function () {
+    return '<h1>النطاقات الجغرافية</h1><p>ارسم المضلع في Google Earth واحفظه بصيغة KML أو KMZ ثم استورده، أو ارسمه هنا مباشرة. تُسند النطاقات للموظفين من شاشة الموظفين.</p><div class="row" style="margin:0 0 10px">' + btn('scopeEdit', '+ نطاق جديد', '', ' ') + '</div><div class="card"><div class="map small" id="smap"></div></div><div class="card">' + table(['النطاق', 'الحدود', 'المكلَّفون', ''], S.scopes.map(function (s) {
+      return [h(s.name), s.polygon.length > 2 ? '<span class="tag g">محددة (' + s.polygon.length + ' نقطة)</span>' : '<span class="tag r">غير محددة</span>', h(S.users.filter(function (u) { return (u.scopeIds || []).indexOf(s.id) >= 0; }).map(function (u) { return u.name; }).join('، ')), btn('scopeEdit', 'تعديل', s.id) + ' ' + btn('del', 'حذف', 'scopes:' + s.id)];
+    })) + '</div>';
+  },
+  reassign: function () {
+    return '<h1>إعادة تعيين الطلبات</h1><div class="card">' + reqRows(S.requests.filter(function (r) { return r.status !== 'completed'; }), function (r) { return btn('reassign', 'إعادة تعيين', r.id); }) + '</div>';
+  },
+  reports: function () {
+    return '<h1>تقارير الموظفين</h1><form class="card noprint" data-form="report">' + sel('userId', 'الموظف', S.users.map(function (u) { return [u.id, u.name + ' — ' + R[u.role]]; }), '', 'جميع الموظفين') + inp('from', 'من تاريخ', '', 'date') + inp('to', 'إلى تاريخ', '', 'date') + '<div class="row"><button>عرض</button><button type="button" class="alt" data-act="print">🖨 طباعة</button></div></form><div id="report"></div>';
+  },
+  audit: function () { return '<h1>سجل العمليات ودخول المستخدمين</h1><div class="card"><input id="filter" placeholder="تصفية بالاسم أو العملية"><div id="audit">جارٍ التحميل…</div></div>'; },
+  backup: function () {
+    return '<h1>النسخ الاحتياطي وقاعدة البيانات</h1><div class="card"><p>تُرسل نسخة Excel مع ملخص النشاط يومياً قرابة الساعة 1:00 صباحاً إلى <b dir="ltr">farag.fahd@outlook.com</b> (من خادم Google، ولا تعمل في الوضع التجريبي).</p><p>قاعدة البيانات في Google Sheets وشيفرة الربط في محرر Apps Script بحساب مسؤول النظام فقط.</p>' + btn('excel', 'تنزيل نسخة Excel الآن', '', ' ') + '</div>';
+  }
+};
+
+function detail(r, actions) {
+  var d = r.data || {}, rows = [];
+  if (r.type === 'visit') rows = [['التصنيف', h(r.categoryName)], ['النطاق', h((find(S.scopes, r.scopeId) || {}).name || '—')]];
+  if (r.type === 'camera') rows = [['الكاميرا', h(d.cameraName) + ' — ' + h(d.site)], ['الحالة التشغيلية', CAM[d.state] + (d.faultyCount ? ' (' + d.faultyCount + ')' : '')]];
+  if (r.type === 'equipment') rows = [['المعدة', h(d.equipmentName) + ' (' + h(d.equipmentNumber) + ')'], ['السائق', h(d.driver)], ['المهمة', h(d.task)], ['الوجهة', h(d.destination)], ['الخروج', dt(d.departedAt)], ['العودة', dt(d.returnedAt)], ['الحالة التشغيلية', h(d.state)]];
+  if (r.lat !== '' && r.lat != null) rows.push(['الإحداثيات', '<span dir="ltr">' + r.lat + ', ' + r.lng + '</span> ' + earthLink(r)]);
+  rows.push(['المُنشئ', h(r.createdByName)], ['المكلَّف حالياً', r.status === 'completed' ? '—' : h(uname(r.assigneeId) === '—' ? R[r.status] || '—' : uname(r.assigneeId))], ['المدة', dur(r)], ['ملاحظات', h(r.notes) || '—']);
+  var lastH = r.history[r.history.length - 1];
+  rows.push(['آخر إجراء', h(lastH.action) + ' — ' + h(lastH.byName) + ' — ' + dt(lastH.at)]);
+  var out = '<div class="card"><h2>' + TY[r.type] + ' ' + r.number + ' ' + tag(r) + '</h2>' + table(['البيان', 'القيمة'], rows) +
+    (r.items && r.items.length ? '<h2>البنود</h2>' + table(['البند', 'الإجابة', 'ملاحظات'], r.items.map(function (i) { return [h(i.name), i.answer === 'yes' ? 'نعم' : 'لا', h(i.note)]; })) : '') +
+    (r.photos && r.photos.length ? '<h2>الصور</h2><div class="thumbs">' + r.photos.map(function (_, i) { return '<span data-photo="' + r.id + ':' + i + '">' + btn('photo', 'عرض الصورة ' + (i + 1), r.id + ':' + i) + '</span>'; }).join(' ') + '</div>' : '') +
+    '<h2>مسار الطلب</h2>' + table(['التاريخ', 'الموظف', 'الدور', 'الإجراء', 'الملاحظات'], r.history.map(function (x) { return [dt(x.at), h(x.byName), R[x.role], h(x.action), h(x.note)]; })) + '</div>';
+  if (!actions) return out;
+  if (r.canAct) out += '<form class="card noprint" data-form="decide" data-id="' + r.id + '">' + area('note', 'الملاحظات (إلزامية للقبول وللرفض)', '', 'required') + '<div class="row"><button class="ok" value="approve">قبول</button><button class="no" value="reject">رفض وإعادة</button></div></form>';
+  if (r.assigneeId === S.me.id && (r.status === 'returned' || r.status === 'out')) out += '<p><a class="btn" href="#' + { visit: 'new', camera: 'camcheck', equipment: 'eqmove' }[r.type] + '/' + r.id + '">' + (r.status === 'out' ? 'تسجيل العودة' : 'تعديل وإعادة إرسال') + '</a></p>';
+  if (isAdmin() && r.status !== 'completed') out += '<div class="row">' + btn('reassign', 'إعادة تعيين', r.id, 'alt') + (r.assigneeId ? btn('alert', '🔔 إضافة تنبيه', r.id, 'alt') : '') + '</div>';
+  if (isAdmin() && r.type === 'visit' && r.status === 'completed' && !r.removedFromMap) out += '<div class="row">' + btn('offMap', 'إزالة من الخريطة', r.id, 'alt') + '</div>';
+  return out;
+}
+
+function photoField(label) { return '<label>' + label + '</label><div class="row" style="margin:0"><label class="btn alt" style="margin:0">📷 الكاميرا<input type="file" accept="image/*" capture="environment" data-change="photo" hidden></label><label class="btn alt" style="margin:0">🖼 من الجهاز<input type="file" accept="image/*" multiple data-change="photo" hidden></label></div><div class="thumbs" id="previews"></div>'; }
+function locField(manual) { return '<label>موقع Google Earth (الإحداثيات)</label><div class="row" style="margin:0">' + btn('gps', '📍 تحديد موقعي الآن', '', 'alt') + '<span id="loc">لم يُحدد بعد</span></div>' + (manual || DEMO ? '<p style="margin:4px 0">' + (manual ? 'أو انقر على الخريطة لتحديد موقع العطل.' : 'للتجربة فقط: انقر على الخريطة لمحاكاة موقعك.') + '</p><div class="map small" id="pick" data-manual="1"></div>' : ''); }
+function visitForm(r) {
+  if (S.me.role !== 'inspector') return '<p>هذه الشاشة للمراقب.</p>';
+  return '<h1>' + (r ? 'تعديل الزيارة ' + r.number : 'زيارة ميدانية جديدة') + '</h1>' + returned(r) + '<form class="card" data-form="visit" data-id="' + (r ? r.id : '') + '">' +
+    sel('categoryId', 'التصنيف الرئيسي', S.categories.map(function (c) { return [c.id, c.name]; }), r && r.categoryId, 'اختر…', 'data-change="cat" required') + '<div id="items">' + itemsHtml(r && r.categoryId, r && r.items) + '</div>' + area('notes', 'ملاحظات عامة', r && r.notes) + photoField('صورة الملاحظة (إلزامية)' + (r ? ' — الصور السابقة محفوظة' : '')) + locField(false) + '<div class="row"><button>إرسال للمشرف</button></div></form>';
+}
+function itemsHtml(catId, prev) {
+  var c = find(S.categories, catId); if (!c) return '';
+  if (!c.subs.length) return '<p class="tag r">لم تُضف بنود لهذا التصنيف بعد.</p>';
+  return c.subs.map(function (s) {
+    var p = (prev || []).filter(function (x) { return x.subId === s.id; })[0] || {};
+    return '<div class="item" style="border-inline-start:6px solid ' + h(c.color) + '" data-sub="' + s.id + '"><b>' + h(s.name) + '</b><span class="checks">' + [['yes', 'نعم'], ['no', 'لا']].map(function (o) { return '<label><input type="radio" name="a_' + s.id + '" value="' + o[0] + '" required' + (p.answer === o[0] ? ' checked' : '') + '>' + o[1] + '</label>'; }).join('') + '</span><input type="text" name="n_' + s.id + '" placeholder="ملاحظات" maxlength="500" value="' + h(p.note || '') + '"></div>';
+  }).join('');
+}
+function returned(r) { if (!r || r.status !== 'returned') return ''; var x = r.history.filter(function (e) { return e.action === 'رفض'; }).pop(); return x ? '<div class="card"><span class="tag r">سبب الإعادة</span> ' + h(x.note) + ' — ' + h(x.byName) + '</div>' : ''; }
+function cameraForm(r) {
+  if (S.me.role !== 'camera') return '<p>هذه الشاشة لمراقب الكاميرات.</p>';
+  var d = r ? r.data : {};
+  return '<h1>فحص حالة الكاميرا</h1>' + returned(r) + '<form class="card" data-form="camera" data-id="' + (r ? r.id : '') + '">' + sel('cameraId', 'الكاميرا', S.cameras.map(function (c) { return [c.id, c.name + ' — ' + c.site + ' (' + c.qty + ')']; }), d.cameraId, 'اختر…', 'required') + sel('state', 'الحالة التشغيلية', [['works', 'تعمل'], ['faulty', 'لا تعمل']], d.state, 'اختر…', 'required data-change="camState"') +
+    '<div id="fault"' + (d.state === 'faulty' ? '' : ' hidden') + '>' + inp('faultyCount', 'عدد الكاميرات المتعطلة', d.faultyCount || 1, 'number', 'min="1"') + photoField('صورة العطل (إلزامية)') + locField(true) + '</div>' + area('notes', 'ملاحظات', r && r.notes) + '<div class="row"><button>إرسال للمشرف</button></div></form>';
+}
+function local(iso) { return iso ? new Date(Date.parse(iso) - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''; }
+function equipmentForm(r) {
+  if (S.me.role !== 'equipment') return '<p>هذه الشاشة لمراقب المعدات.</p>';
+  var d = r ? r.data : {};
+  return '<h1>تسجيل حركة معدة</h1>' + returned(r) + '<form class="card" data-form="equipment" data-id="' + (r ? r.id : '') + '">' + sel('equipmentId', 'المعدة', S.equipment.map(function (e) { return [e.id, e.name + ' — ' + e.number]; }), d.equipmentId, 'اختر…', 'required') + inp('driver', 'اسم السائق', d.driver, 'text', 'required') + inp('departedAt', 'تاريخ ووقت الخروج', local(d.departedAt), 'datetime-local', 'required') + inp('returnedAt', 'تاريخ ووقت العودة (اتركه فارغاً إن لم تعد بعد)', local(d.returnedAt), 'datetime-local') + inp('task', 'المهمة المكلف بها', d.task, 'text', 'required') + inp('destination', 'الوجهة', d.destination, 'text', 'required') + sel('state', 'الحالة التشغيلية', FO.EQ_STATES.map(function (s) { return [s, s]; }), d.state, 'اختر…', 'required') + area('notes', 'ملاحظات', r && r.notes) + '<div class="row"><button>حفظ</button></div><p>تُرسل للمشرف بعد تسجيل وقت العودة.</p></form>';
+}
+
+/* ---------- العرض ---------- */
+function render() {
+  if (!S) return loginView();
+  if (S.me.mustChange) return changePwView(true);
+  var parts = ROUTE.split('/'), allowed = pages().map(function (p) { return p[0]; }), view = parts[0] || 'home';
+  if (view !== 'req' && allowed.indexOf(view) < 0) view = 'home';
+  maps.forEach(function (m) { m.remove(); }); maps = []; formPhotos = []; formLoc = null;
+  var n = S.alerts.length + (isAdmin() ? S.requests.filter(function (r) { return FO.isOverdue(r, Date.now()); }).length : 0), pend = isAdmin() ? S.users.filter(function (u) { return u.status === 'pending'; }).length : 0;
+  $('#app').innerHTML = (DEMO ? '<div class="demo">وضع تجريبي: البيانات في هذا المتصفح فقط</div>' : '') + '<header>' + btn('menu', '☰', '', 'menu') + '<img src="' + LOGO + '" alt=""><div class="t">الرقابة الميدانية<small>Field Oversight</small></div><span class="who">' + h(S.me.name) + ' — ' + R[S.me.role] + '</span>' + (n || isAdmin() ? '<a class="btn bell" href="#home" title="التنبيهات">🔔' + (n ? '<b>' + n + '</b>' : '') + '</a>' : '') + btn('pw', '🔑', '', 'bell') + btn('logout', 'خروج', '', 'bell') + '</header><div class="layout"><nav>' + pages().map(function (p) { return '<a href="#' + p[0] + '" class="' + (p[0] === view ? 'on' : '') + '">' + p[1] + (p[0] === 'inbox' && inbox().length ? ' (' + inbox().length + ')' : '') + (p[0] === 'users' && pend ? ' (' + pend + ')' : '') + '</a>'; }).join('') + '</nav><main>' + VIEWS[view](parts[1]) + '</main></div>';
+  after(view, parts[1]);
+}
+function after(view, id) {
+  if (view === 'map') {
+    var m = mkMap('vmap'), layers = drawScopes(m, S.scopes), pts = [];
+    S.requests.filter(function (r) { return r.type === 'visit' && !r.removedFromMap; }).forEach(function (r) {
+      pts.push(dot(r.lat, r.lng, r.status === 'completed' ? '#2e7d4f' : '#c0392b').bindPopup('<b>' + r.number + '</b><br>' + h(r.categoryName) + '<br>المراقب: ' + h(r.createdByName) + '<br>الحالة: ' + ST[r.status] + '<br>التاريخ: ' + dt(r.createdAt) + '<br>المدة: ' + dur(r) + '<br>' + r.items.map(function (i) { return h(i.name) + ': ' + (i.answer === 'yes' ? 'نعم' : 'لا') + (i.note ? ' (' + h(i.note) + ')' : ''); }).join('<br>') + '<br><a href="#req/' + r.id + '">كل البيانات والصور</a> · ' + earthLink(r) + (isAdmin() && r.status === 'completed' ? '<br>' + btn('offMap', 'إزالة من الخريطة', r.id) : '')).addTo(m));
+    });
+    fit(m, pts.length ? pts : layers);
+  }
+  if (view === 'cameras') { var c = mkMap('cmap'); fit(c, S.cameras.map(function (x) { return dot(x.lat, x.lng, x.status === 'faulty' ? '#c0392b' : x.status === 'works' ? '#2e7d4f' : '#715546').bindPopup('<b>' + h(x.name) + '</b><br>' + h(x.site) + '<br>العدد: ' + x.qty + '<br>' + CAM[x.status] + '<br>' + earthLink(x)).addTo(c); })); }
+  if (view === 'scopes') { var s = mkMap('smap'); fit(s, drawScopes(s, S.scopes)); }
+  if ($('#pick')) {
+    var pm = mkMap('pick'), mark; fit(pm, drawScopes(pm, S.me.role === 'inspector' ? S.scopes : []));
+    if (S.me.role === 'camera') fit(pm, S.cameras.map(function (x) { return dot(x.lat, x.lng, '#715546').addTo(pm); }));
+    pm.on('click', function (e) { setLoc(e.latlng.lat, e.latlng.lng, 0); if (mark) mark.remove(); mark = dot(formLoc.lat, formLoc.lng, '#2b6c9c').addTo(pm); });
+  }
+  if (view === 'audit') api('audit').then(function (d) {
+    var list = d.audit.slice().reverse();
+    var draw = function () { var q = $('#filter').value.trim(); $('#audit').innerHTML = table(['التاريخ', 'المستخدم', 'العملية', 'التفاصيل'], list.filter(function (a) { return !q || (a.userName + ' ' + a.action + ' ' + a.detail).indexOf(q) >= 0; }).slice(0, 500).map(function (a) { return [dt(a.at), h(a.userName), h(a.action), h(a.detail)]; })); };
+    $('#filter').oninput = draw; draw();
+  }).catch(function () {});
+}
+function setLoc(lat, lng, acc) { formLoc = { lat: +lat.toFixed(6), lng: +lng.toFixed(6), accuracy: acc }; if ($('#loc')) $('#loc').innerHTML = '<span class="tag g" dir="ltr">' + formLoc.lat + ', ' + formLoc.lng + '</span>' + (acc ? ' دقة ±' + Math.round(acc) + ' م' : ''); }
+function compress(file) {
+  return createImageBitmap(file).then(function (b) {
+    var k = Math.min(1, (DEMO ? 800 : 1280) / Math.max(b.width, b.height)), c = document.createElement('canvas');
+    c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .72);
+  });
+}
+function previews() { if ($('#previews')) $('#previews').innerHTML = formPhotos.map(function (p, i) { return '<span><img src="' + p + '" alt="">' + btn('dropPhoto', '✕', String(i)) + '</span>'; }).join(''); }
+
+/* ---------- نوافذ الإدارة ---------- */
+function userModal(u) {
+  u = u || { role: 'inspector', status: 'active', scopeIds: [] };
+  var of = function (role) { return S.users.filter(function (x) { return x.role === role && x.status === 'active'; }).map(function (x) { return [x.id, x.name]; }); };
+  modal(u.id ? 'تعديل موظف' : 'إضافة موظف', '<form data-form="user" data-id="' + (u.id || '') + '">' + inp('name', 'الاسم', u.name, 'text', 'required') + inp('username', 'اسم المستخدم', u.username, 'text', 'required autocomplete="off"') + inp('mobile', 'الجوال (05xxxxxxxx)', u.mobile, 'tel', 'required') + inp('email', 'البريد الإلكتروني (للاستعادة)', u.email, 'email') +
+    sel('role', 'الدور', Object.keys(R).map(function (k) { return [k, R[k]]; }), u.role) + sel('status', 'حالة الحساب', [['active', 'مفعّل'], ['disabled', 'معطّل'], ['locked', 'مقفل']], u.status === 'pending' ? 'active' : u.status) + sel('supervisorId', 'المشرف (للمراقبين)', of('supervisor'), u.supervisorId, '—') + sel('managerId', 'المدير المباشر', of('manager'), u.managerId, 'أي مدير مباشر') + sel('authorizerId', 'المدير المعتمد', of('authorizer'), u.authorizerId, 'أي مدير معتمد') +
+    '<label>النطاق الجغرافي</label>' + checks('scopeIds', S.scopes.map(function (s) { return [s.id, s.name]; }), u.scopeIds) + '<div class="checks"><label><input type="checkbox" name="canArchive"' + (u.canArchive ? ' checked' : '') + '>صلاحية لوحة الأرشيف</label></div>' +
+    inp('password', u.id ? 'كلمة مرور مؤقتة جديدة (اتركها فارغة للإبقاء)' : 'كلمة مرور مؤقتة', '', 'password', 'autocomplete="new-password"' + (u.id ? '' : ' required')) + '<div class="row"><button>حفظ</button></div></form>');
+}
+function catModal(c) {
+  c = c || { color: '#715546', visibleRoles: [], visibleUsers: [], subs: [] };
+  modal(c.id ? 'تعديل تصنيف' : 'تصنيف جديد', '<form data-form="category" data-id="' + (c.id || '') + '">' + inp('name', 'اسم التصنيف', c.name, 'text', 'required') + inp('color', 'اللون', c.color, 'color') + '<label>البنود الفرعية</label><div id="subs">' + c.subs.map(subRow).join('') + '</div>' + btn('addSub', '+ بند') +
+    '<label>يظهر للأدوار (بلا اختيار = الجميع)</label>' + checks('visibleRoles', Object.keys(R).filter(function (k) { return k !== 'admin'; }).map(function (k) { return [k, R[k]]; }), c.visibleRoles) + '<label>ولموظفين محددين</label>' + checks('visibleUsers', S.users.filter(function (u) { return u.role !== 'admin'; }).map(function (u) { return [u.id, u.name]; }), c.visibleUsers) + '<div class="row"><button>حفظ</button></div></form>');
+}
+function subRow(s) { return '<div class="pw" style="margin-bottom:6px"><input data-subid="' + h(s.id || '') + '" value="' + h(s.name || '') + '" placeholder="اسم البند" required>' + btn('dropRow', '✕') + '</div>'; }
+function scopeModal(s) {
+  s = s || { name: '', polygon: [] };
+  var pts = s.polygon.slice(), shape, m;
+  modal(s.id ? 'تعديل نطاق' : 'نطاق جديد', '<form data-form="scope" data-id="' + (s.id || '') + '">' + inp('name', 'اسم النطاق', s.name, 'text', 'required') + '<div class="row"><label class="btn alt" style="margin:0">استيراد من Google Earth (KML/KMZ)<input type="file" accept=".kml,.kmz" id="kml" hidden></label>' + btn('undo', 'تراجع عن نقطة') + btn('clear', 'مسح') + '</div><select id="kmlPick" hidden></select><p>انقر على الخريطة لإضافة نقاط الحدود. <b id="count"></b></p><div class="map small" id="emap"></div><div class="row"><button>حفظ</button></div></form>');
+  m = mkMap('emap');
+  var draw = function () { if (shape) shape.remove(); shape = L.polygon(pts, { color: '#c0392b' }).addTo(m); $('#count').textContent = pts.length + ' نقطة'; $('form[data-form=scope]').pts = pts; };
+  draw(); if (pts.length > 2) fit(m, [shape]);
+  m.on('click', function (e) { pts.push([+e.latlng.lat.toFixed(6), +e.latlng.lng.toFixed(6)]); draw(); });
+  $('#emap').closest('form').edit = { undo: function () { pts.pop(); draw(); }, clear: function () { pts = []; draw(); } };
+  $('#kml').onchange = function () {
+    readKml(this.files[0]).then(function (k) {
+      if (!k.polygons.length) return toast('لا يوجد مضلع في الملف', true);
+      var p = $('#kmlPick'), use = function (i) { pts = k.polygons[i].pts.slice(); draw(); fit(m, [shape]); };
+      p.hidden = k.polygons.length < 2; p.innerHTML = opts(k.polygons.map(function (x, i) { return [String(i), x.name]; })); p.onchange = function () { use(+p.value); }; use(0);
+    }).catch(function () {});
+  };
+}
+function camModal(c) {
+  c = c || { qty: 1 }; var mark;
+  modal(c.id ? 'تعديل موقع كاميرات' : 'إضافة موقع كاميرات', '<form data-form="cam" data-id="' + (c.id || '') + '">' + inp('name', 'اسم الكاميرا', c.name, 'text', 'required') + inp('site', 'الموقع', c.site, 'text', 'required') + inp('qty', 'العدد في الموقع', c.qty, 'number', 'min="1" required') + inp('lat', 'خط العرض', c.lat, 'number', 'step="any" required') + inp('lng', 'خط الطول', c.lng, 'number', 'step="any" required') + '<p>انقر على الخريطة لتحديد الموقع بدقة.</p><div class="map small" id="emap"></div><div class="row"><button>حفظ</button></div></form>');
+  var m = mkMap('emap', c.lat ? [c.lat, c.lng] : undefined, c.lat ? 16 : 11);
+  if (c.lat) mark = dot(c.lat, c.lng, '#c0392b').addTo(m);
+  m.on('click', function (e) { var f = $('form[data-form=cam]'); f.lat.value = e.latlng.lat.toFixed(6); f.lng.value = e.latlng.lng.toFixed(6); if (mark) mark.remove(); mark = dot(e.latlng.lat, e.latlng.lng, '#c0392b').addTo(m); });
+}
+function report(f) {
+  api('audit').then(function (d) {
+    var id = f.userId, inRange = function (iso) { var x = day(iso); return (!f.from || x >= f.from) && (!f.to || x <= f.to); };
+    $('#report').innerHTML = S.users.filter(function (u) { return !id || u.id === id; }).map(function (u) {
+      var rel = S.requests.filter(function (r) { return r.history.some(function (e) { return e.by === u.id && inRange(e.at); }); });
+      var log = d.audit.filter(function (a) { return a.userId === u.id && inRange(a.at); });
+      return '<div class="card"><h2>' + h(u.name) + ' — ' + R[u.role] + '</h2><p>الفترة: ' + h(f.from || 'البداية') + ' إلى ' + h(f.to || 'اليوم') + ' · الزيارات المُنشأة: <b>' + rel.filter(function (r) { return r.type === 'visit' && r.createdBy === u.id; }).length + '</b></p><h2>الزيارات والطلبات</h2>' +
+        table(['الرقم', 'النوع', 'الحالة', 'إجراءات الموظف'], rel.map(function (r) { return [r.number, TY[r.type], ST[r.status], r.history.filter(function (e) { return e.by === u.id; }).map(function (e) { return h(e.action) + ' (' + dt(e.at) + ')' + (e.note ? ': ' + h(e.note) : ''); }).join('<br>')]; })) +
+        '<h2>سجل النشاط</h2>' + table(['التاريخ', 'العملية', 'التفاصيل'], log.map(function (a) { return [dt(a.at), h(a.action), h(a.detail)]; })) + '</div>';
+    }).join('');
+  }).catch(function () {});
+}
+
+/* ---------- الأحداث ---------- */
+var CLICK = {
+  eye: function () { var p = $('#p'); p.type = p.type === 'password' ? 'text' : 'password'; },
+  wallet: function (el) { var on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); if (!on) store(localStorage, 'fo_user', null); toast(on ? 'سيُحفظ الدخول بعد تسجيل ناجح. لا تستخدمه على جهاز مشترك' : 'أُلغي الحفظ'); },
+  recover: function () { modal('استعادة بيانات الدخول', '<form data-form="recover">' + sel('via', 'طريقة الاستلام', [['sms', 'رسالة نصية SMS'], ['email', 'البريد الإلكتروني']], 'sms') + inp('value', 'رقم الجوال أو البريد المسجل', '', 'text', 'required') + '<div class="row"><button>إرسال</button></div></form>'); },
+  register: function () { modal('طلب تسجيل موظف', '<form data-form="register">' + inp('name', 'الاسم', '', 'text', 'required') + inp('username', 'اسم المستخدم', '', 'text', 'required') + inp('mobile', 'الجوال', '', 'tel', 'required') + inp('email', 'البريد', '', 'email') + inp('password', 'كلمة المرور', '', 'password', 'required minlength="8"') + '<div class="row"><button>إرسال الطلب</button></div></form>'); },
+  close: closeModal, menu: function () { $('nav').classList.toggle('open'); }, pw: function () { changePwView(false); }, print: function () { window.print(); },
+  logout: function () { api('logout').catch(function () {}); signOut(); },
+  photo: function (el) { var p = el.dataset.id.split(':'); el.disabled = true; api('photo', { id: p[0], index: +p[1] }).then(function (d) { el.parentNode.innerHTML = '<img alt="" src="' + h(d.data) + '">'; }).catch(function () { el.disabled = false; }); },
+  dropPhoto: function (el) { formPhotos.splice(+el.dataset.id, 1); previews(); },
+  gps: function () {
+    if (!window.isSecureContext || !navigator.geolocation) return toast('تحديد الموقع يتطلب فتح التطبيق عبر HTTPS', true);
+    $('#loc').textContent = 'جارٍ التحديد…';
+    navigator.geolocation.getCurrentPosition(function (p) { setLoc(p.coords.latitude, p.coords.longitude, p.coords.accuracy); }, function () { $('#loc').textContent = 'تعذر تحديد الموقع، اسمح بالوصول للموقع وحاول مجدداً'; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  },
+  userEdit: function (el) { userModal(find(S.users, el.dataset.id)); },
+  userOn: function (el) { var u = find(S.users, el.dataset.id); if (u.status === 'pending') return userModal(u); act('saveUser', Object.assign({}, u, { status: 'active' }), 'تم تفعيل الحساب'); },
+  userOff: function (el) { act('saveUser', Object.assign({}, find(S.users, el.dataset.id), { status: 'disabled' }), 'تم تعطيل الحساب'); },
+  userDel: function (el) { if (confirm('حذف الموظف نهائياً؟')) act('deleteUser', { id: el.dataset.id }, 'تم الحذف'); },
+  catEdit: function (el) { catModal(find(S.categories, el.dataset.id)); },
+  addSub: function () { $('#subs').insertAdjacentHTML('beforeend', subRow({})); },
+  dropRow: function (el) { el.parentNode.remove(); },
+  scopeEdit: function (el) { scopeModal(find(S.scopes, el.dataset.id)); },
+  undo: function (el) { el.closest('form').edit.undo(); }, clear: function (el) { el.closest('form').edit.clear(); },
+  camEdit: function (el) { camModal(find(S.cameras, el.dataset.id)); },
+  eqEdit: function (el) { var e = find(S.equipment, el.dataset.id) || {}; modal('بيانات المعدة', '<form data-form="eqDef" data-id="' + (e.id || '') + '">' + inp('name', 'اسم المعدة', e.name, 'text', 'required') + inp('number', 'الرقم التعريفي', e.number, 'text', 'required') + '<div class="row"><button>حفظ</button></div></form>'); },
+  del: function (el) { var p = el.dataset.id.split(':'); if (confirm('تأكيد الحذف؟')) act('remove', { table: p[0], id: p[1] }, 'تم الحذف'); },
+  delAlert: function (el) { act('remove', { table: 'alerts', id: el.dataset.id }, 'تم الحذف'); },
+  offMap: function (el) { if (confirm('إزالة الزيارة المكتملة من الخريطة؟ تبقى في الأرشيف.')) act('removeFromMap', { id: el.dataset.id }, 'أُزيلت من الخريطة'); },
+  alert: function (el) { modal('إضافة تنبيه للموظف المكلف', '<form data-form="alert" data-id="' + el.dataset.id + '">' + area('message', 'نص التنبيه', 'يرجى اتخاذ الإجراء على الطلب', 'required') + '<div class="row"><button>إرسال</button></div></form>'); },
+  reassign: function (el) {
+    var r = find(S.requests, el.dataset.id), want = r.status === 'returned' || r.status === 'out' ? { visit: 'inspector', camera: 'camera', equipment: 'equipment' }[r.type] : r.status;
+    modal('إعادة تعيين ' + r.number, '<form data-form="reassign" data-id="' + r.id + '">' + sel('toId', 'إلى (' + R[want] + ')', S.users.filter(function (u) { return u.role === want && u.status === 'active'; }).map(function (u) { return [u.id, u.name]; }), '', 'اختر…', 'required') + area('note', 'ملاحظة', '') + '<div class="row"><button>تعيين</button></div></form>');
+  },
+  excel: function () { api('exportData').then(function (d) { download(xlsx(d.tables), 'FieldOversight-' + day(new Date().toISOString()) + '.xlsx'); }).catch(function () {}); },
+  kmlOut: function () {
+    var k = '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>' + S.requests.filter(function (r) { return r.type === 'visit' && !r.removedFromMap; }).map(function (r) { return '<Placemark><name>' + h(r.number) + '</name><description>' + h(r.categoryName + ' - ' + r.createdByName + ' - ' + ST[r.status]) + '</description><Style><IconStyle><color>' + (r.status === 'completed' ? 'ff4f7d2e' : 'ff2b39c0') + '</color></IconStyle></Style><Point><coordinates>' + r.lng + ',' + r.lat + '</coordinates></Point></Placemark>'; }).join('') + '</Document></kml>';
+    download(new Blob([k], { type: 'application/vnd.google-earth.kml+xml' }), 'visits.kml');
+  }
+};
+function values(form) {
+  var o = {}; new FormData(form).forEach(function (v, k) { o[k] = v; });
+  ['scopeIds', 'visibleRoles', 'visibleUsers'].forEach(function (n) { o[n] = $$('input[name=' + n + ']:checked', form).map(function (x) { return x.value; }); });
+  if (form.dataset.id) o.id = form.dataset.id;
+  return o;
+}
+function sendRequest(type, o) {
+  o.type = type; o.photos = formPhotos; if (formLoc) Object.assign(o, formLoc);
+  return act(o.id ? 'resubmit' : 'submit', o, 'تم الإرسال', 'inbox').then(function (r) { toast('تم الحفظ برقم ' + r.number); });
+}
+var SUBMIT = {
+  login: function (o, form) {
+    return api('login', o).then(function (d) {
+      token = d.token; store(sessionStorage, 'fo_token', token); last = Date.now();
+      if ($('.wallet', form).getAttribute('aria-pressed') === 'true') {
+        store(localStorage, 'fo_user', o.username);
+        if (window.PasswordCredential) navigator.credentials.store(new PasswordCredential({ id: o.username, password: o.password })).catch(function () {});
+      }
+      ROUTE = 'home'; return load();
+    });
+  },
+  recover: function (o) { return api('recover', o).then(function (d) { closeModal(); toast(d.message); }); },
+  register: function (o) { return api('register', o).then(function (d) { closeModal(); toast(d.message); }); },
+  password: function (o) { if (o.password !== o.again) { toast('كلمتا المرور غير متطابقتين', true); return Promise.resolve(); } return act('changePassword', o, 'تم تغيير كلمة المرور'); },
+  decide: function (o, form, ev) { o.decision = ev.submitter.value; return act('decide', o, o.decision === 'approve' ? 'تم القبول' : 'أُعيد الطلب', 'inbox'); },
+  visit: function (o, form) {
+    o.items = $$('.item', form).map(function (el) { var id = el.dataset.sub, c = $('input:checked', el); return { subId: id, answer: c ? c.value : '', note: $('input[type=text]', el).value }; });
+    return sendRequest('visit', o);
+  },
+  camera: function (o) { return sendRequest('camera', o); },
+  equipment: function (o) { ['departedAt', 'returnedAt'].forEach(function (k) { o[k] = o[k] ? new Date(o[k]).toISOString() : ''; }); return sendRequest('equipment', o); },
+  search: function (o) { return api('search', o).then(function (d) { $('#found').innerHTML = d.request ? detail(d.request, false) : '<div class="card">لا يوجد طلب متاح بهذا الرقم.</div>'; }); },
+  user: function (o) { o.canArchive = !!o.canArchive; return act('saveUser', o); },
+  category: function (o, form) { o.subs = $$('#subs input', form).map(function (i) { return { id: i.dataset.subid, name: i.value }; }); return act('saveCategory', o); },
+  scope: function (o, form) { o.polygon = form.pts; return act('saveScope', o); },
+  cam: function (o) { return act('saveCamera', o); }, eqDef: function (o) { return act('saveEquipment', o); },
+  reassign: function (o) { return act('reassign', o, 'تمت إعادة التعيين'); },
+  alert: function (o) { o.requestId = o.id; return act('addAlert', o, 'أُرسل التنبيه'); },
+  report: function (o) { report(o); return Promise.resolve(); }
+};
+var CHANGE = {
+  cat: function (el) { $('#items').innerHTML = itemsHtml(el.value); },
+  camState: function (el) { $('#fault').hidden = el.value !== 'faulty'; maps.forEach(function (m) { m.invalidateSize(); }); },
+  photo: function (el) { Promise.all([].slice.call(el.files, 0, 4 - formPhotos.length).map(compress)).then(function (l) { formPhotos = formPhotos.concat(l).slice(0, 4); previews(); el.value = ''; }, function () { toast('تعذر قراءة الصورة', true); }); },
+  camImport: function (el) {
+    readKml(el.files[0]).then(function (k) {
+      if (!k.points.length) return toast('لا توجد نقاط في الملف', true);
+      if (!confirm('استيراد ' + k.points.length + ' موقع؟')) return;
+      return k.points.reduce(function (p, x) { return p.then(function () { return api('saveCamera', { name: x.name, site: x.name, qty: 1, lat: x.lat, lng: x.lng }); }); }, Promise.resolve()).then(function () { toast('تم الاستيراد'); return load(); });
+    }).catch(function () {});
+  }
+};
+document.addEventListener('click', function (e) { var el = e.target.closest('[data-act]'); if (!el) { if (e.target.closest('nav a')) $('nav').classList.remove('open'); return; } if (el.tagName === 'A') e.preventDefault(); CLICK[el.dataset.act](el); });
+/* التنقل داخل التطبيق. أزرار الخريطة روابط أيضاً فتُستثنى حتى لا تغادر الصفحة */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href^="#"]');
+  if (!a || a.dataset.act || a.closest('.leaflet-control, .leaflet-popup-close-button')) return;
+  e.preventDefault(); if ($('nav')) $('nav').classList.remove('open'); go(a.getAttribute('href'));
+}, true);
+document.addEventListener('change', function (e) { var k = e.target.dataset.change; if (k) CHANGE[k](e.target); });
+document.addEventListener('submit', function (e) {
+  e.preventDefault(); var f = e.target, k = f.dataset.form, o = values(f);
+  if (f.busy) return; f.busy = true; var bs = $$('button', f); 
+  var p = SUBMIT[k](o, f, e); bs.forEach(function (b) { b.disabled = true; });
+  var done = function () { f.busy = false; bs.forEach(function (b) { b.disabled = false; }); };
+  p.then(done, function (err) { done(); if (err && !err.shown) console.error(err); });
+});
+function go(hash) { ROUTE = hash.replace('#', ''); if (S) { closeModal(); load().catch(function () {}); window.scrollTo(0, 0); } }
+function idleCheck() { if (token && Date.now() - last > IDLE) { api('logout').catch(function () {}); signOut('تم قفل التطبيق لعدم النشاط 10 دقائق'); return true; } }
+['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+  window.addEventListener(ev, function () { if (!token || idleCheck()) return; last = Date.now(); if (S && last - lastPing > 120000) { lastPing = last; api('ping').catch(function () {}); } }, { passive: true, capture: true });
+});
+setInterval(idleCheck, 5000);
+document.addEventListener('visibilitychange', idleCheck);
+
+if (DEMO) initDemo();
+if (token) load().catch(function () { signOut(); }); else loginView();
+})();
+</script>
+</body>
+</html>
